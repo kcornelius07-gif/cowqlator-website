@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talk to Your Herd — Cow-Q-Lator AI Assistant</title>
+  <meta name="description" content="Cow-Q-Lator now connects to your AI assistant — Claude, ChatGPT, Gemini, and more. Add, edit, and view your cattle records right from inside the LLM." />
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Talk to Your Herd — Cow-Q-Lator AI Assistant" />
+  <meta property="og:description" content="Cow-Q-Lator now connects to your AI assistant — Claude, ChatGPT, Gemini, and more. Add, edit, and view your cattle records right from inside the LLM." />
+  <meta property="og:url" content="https://cowqlator.com/ai-assistant" />
+  <meta property="og:image" content="https://cowqlator.com/logo.jpg" />
+  <link rel="canonical" href="https://cowqlator.com/ai-assistant" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Talk to Your Herd — Cow-Q-Lator AI Assistant" />
+  <meta name="twitter:description" content="Cow-Q-Lator now connects to your AI assistant — Claude, ChatGPT, Gemini, and more. Add, edit, and view your cattle records right from inside the LLM." />
+  <meta name="twitter:image" content="https://cowqlator.com/logo.jpg" />
+  <!-- Canonical -->
+  <link rel="canonical" href="https://cowqlator.com/" />
+  <!-- Schema: SoftwareApplication -->
+    
+  <!-- Schema: FAQPage -->
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown-dark:   #5C3D1E;
+      --brown-mid:    #8B5E3C;
+      --brown-light:  #C4956A;
+      --cream:        #FAF3E0;
+      --cream-dark:   #F0E4C8;
+      --green-dark:   #3A5C3A;
+      --green-mid:    #567D56;
+      --green-light:  #A8C5A0;
+      --sand:         #D4B896;
+      --text-dark:    #2C1A0E;
+      --text-mid:     #5C3D1E;
+      --text-light:   #8B6B4A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 243, 224, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--cream-dark);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--brown-mid); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--brown-dark) 0%, var(--brown-mid) 50%, var(--green-dark) 100%);
+      color: var(--cream);
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--cream);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 span {
+      color: var(--sand);
+    }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      opacity: 0.88;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      color: var(--brown-dark);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--cream);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 2px solid rgba(255,255,255,0.4);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); }
+    .hero-note {
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      opacity: 0.65;
+    }
+
+    /* ── SOCIAL PROOF BAR ── */
+    .proof-bar {
+      background: var(--cream-dark);
+      border-bottom: 1px solid var(--sand);
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+    .proof-bar p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+    }
+    .proof-bar strong { color: var(--text-mid); }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      max-width: 560px;
+    }
+
+    /* ── FEATURES ── */
+    .features { background: var(--cream); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid var(--cream-dark);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 8px 32px rgba(92,61,30,0.1); transform: translateY(-3px); }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .feature-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 0.6rem;
+    }
+    .feature-card p {
+      font-size: 0.93rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+    .feature-card ul {
+      list-style: none;
+      margin-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .feature-card ul li {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .feature-card ul li::before {
+      content: '✓';
+      color: var(--green-mid);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--brown-dark); color: var(--cream); }
+    .how .section-title { color: var(--cream); }
+    .how .section-label { color: var(--sand); }
+    .how .section-subtitle { color: rgba(250,243,224,0.7); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .step {
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--sand);
+      color: var(--brown-dark);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--cream);
+    }
+    .step p { font-size: 0.9rem; opacity: 0.75; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, var(--green-dark), var(--brown-mid));
+      text-align: center;
+      padding: 5rem 2rem;
+      color: var(--cream);
+    }
+    .cta-band h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .cta-band p {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      color: rgba(250,243,224,0.6);
+      padding: 3rem 2rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-brand .nav-logo-text { color: var(--cream); font-size: 1.1rem; }
+    .footer-brand p { font-size: 0.85rem; margin-top: 0.5rem; max-width: 240px; line-height: 1.6; }
+    .footer-links h4 {
+      color: var(--cream);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .footer-links a {
+      display: block;
+      color: rgba(250,243,224,0.6);
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 0.4rem;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ── CAROUSEL ── */
+    .gallery { background: var(--cream-dark); padding-bottom: 5rem; }
+    .carousel-outer {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-top: 3rem;
+    }
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      background: var(--text-dark);
+      height: 72vh;
+      max-height: 780px;
+      min-height: 360px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 8px 48px rgba(44,26,14,0.28);
+    }
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      flex-shrink: 0;
+      background: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .carousel-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(44,26,14,0.82) 0%, rgba(44,26,14,0.2) 60%, transparent 100%);
+      color: var(--cream);
+      padding: 3rem 1.75rem 1.4rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .carousel-pause-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(44,26,14,0.72);
+      color: var(--cream);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .carousel-wrapper.paused .carousel-pause-indicator { opacity: 1; }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(250,243,224,0.92);
+      color: var(--brown-dark);
+      border: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.22);
+      transition: background 0.2s, transform 0.15s;
+      z-index: 10;
+      line-height: 1;
+    }
+    .carousel-btn:hover { background: var(--cream); transform: translateY(-50%) scale(1.1); }
+    .carousel-btn-prev { left: 1.1rem; }
+    .carousel-btn-next { right: 1.1rem; }
+    .carousel-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: var(--sand);
+      width: 0%;
+      z-index: 5;
+      border-radius: 0 2px 2px 0;
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 1.4rem;
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sand);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .carousel-dot.active { background: var(--brown-dark); transform: scale(1.35); }
+    .carousel-hint {
+      text-align: center;
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--text-light);
+      opacity: 0.7;
+    }
+
+    /* ── HERD VALUE SPOTLIGHT ── */
+    .herd-value-spotlight { background: var(--cream); border-top: 3px solid var(--cream-dark); border-bottom: 3px solid var(--cream-dark); }
+    .hv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .hv-card {
+      background: linear-gradient(145deg, var(--brown-dark) 0%, var(--green-dark) 100%);
+      border-radius: 16px;
+      padding: 2.5rem;
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hv-card::before {
+      content: '📈';
+      position: absolute;
+      font-size: 9rem;
+      opacity: 0.06;
+      right: -1.5rem;
+      bottom: -2rem;
+      pointer-events: none;
+    }
+    .hv-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .hv-stat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .hv-stat-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    .hv-stat-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sand);
+      margin-bottom: 0.3rem;
+    }
+    .hv-stat-item p {
+      font-size: 0.88rem;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+    .hv-pro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green-mid);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .hv-detail-list {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .hv-detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.55;
+    }
+    .hv-detail-list li::before {
+      content: '✓';
+      color: var(--green-mid);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    @media (max-width: 800px) {
+      .hv-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-inner { padding: 0; }
+      .features-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .footer-inner { flex-direction: column; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 400px) {
+      .steps { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <style>
+    /* AI Assistant page additions */
+    .quote-box { background:#fff; border:1px solid var(--cream-dark); border-left:4px solid var(--green-mid); border-radius:12px; padding:1.5rem; font-style:italic; color:var(--text-mid); line-height:1.7; }
+    .copy-box { background:#fff; border:1px solid var(--cream-dark); border-radius:12px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; margin-bottom:1rem; text-align:left; }
+    .copy-box code, .copy-box pre { flex:1; overflow-x:auto; font-size:0.85rem; color:var(--text-dark); margin:0; text-align:left; }
+    .copy-btn { flex-shrink:0; background:var(--brown-dark); color:var(--cream); border:none; border-radius:8px; padding:0.5rem 1rem; font-size:0.85rem; font-weight:600; cursor:pointer; font-family:Inter,sans-serif; }
+    .copy-btn:hover { background:var(--brown-mid); }
+    .connect-block { max-width:760px; margin:0 auto; text-align:left; }
+    .connect-block p { color:var(--text-mid); line-height:1.8; margin-bottom:1rem; }
+    .faq-item { max-width:760px; margin:0 auto 1.75rem; text-align:left; }
+    .faq-item h3 { margin-bottom:0.4rem; }
+    .faq-item p { color:var(--text-mid); line-height:1.7; }
+    .plain-narrow { max-width:760px; margin:0 auto; text-align:left; color:var(--text-mid); line-height:1.8; font-size:1rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <img src="/logo.jpg" alt="Cow-Q-Lator" class="nav-logo-icon" />
+        <span class="nav-logo-text">Cow-Q-Lator</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:1.5rem;">
+        <a href="/ai-assistant" style='font-size:0.9rem;color:var(--text-light);text-decoration:none;font-weight:500;'>AI Assistant</a>
+        <a href='/help' style='font-size:0.9rem;color:var(--text-light);text-decoration:none;font-weight:500;'>Help</a>
+        <a href="https://cowqlator.lovable.app" style='font-size:0.9rem;color:var(--text-light);text-decoration:none;font-weight:500;'>Sign in</a>
+        <a href="https://cowqlator.lovable.app/signup" class="nav-cta">Start Free Trial →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <img src="/logo.jpg" alt="Cow-Q-Lator Logo" style="width:80px;height:80px;border-radius:16px;object-fit:cover;margin-bottom:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,0.3);" />
+      <div class="hero-badge">🤖 &nbsp;Works with Claude, ChatGPT &amp; Gemini</div>
+      <h1>Talk to your herd.</h1>
+      <p>Cow-Q-Lator now connects to your AI assistant — Claude, ChatGPT, Gemini, and more. Add, edit, and view your cattle records right from inside the LLM.</p>
+      <div class="hero-actions">
+        <a href="https://cowqlator.lovable.app/signup" class="btn-primary">
+          Create your free farm account
+        </a>
+        <a href="#connect" class="btn-secondary">
+          How to connect ↓
+        </a>
+      </div>
+      <p class="hero-note">14-day free trial. No credit card required.</p>
+    </div>
+  </section>
+
+  <!-- WHAT IT IS -->
+  <section class="features">
+    <div class="section-inner">
+      <span class="section-label">What it is</span>
+      <h2 class="section-title">MCP, in plain words.</h2>
+      <p class="plain-narrow">MCP is the open standard that lets an AI assistant use Cow-Q-Lator as a tool. Once you connect it, you can just talk to your assistant about your herd instead of opening the app for every little record.</p>
+    </div>
+  </section>
+
+  <!-- WHAT IT CAN DO -->
+  <section class="features">
+    <div class="section-inner">
+      <span class="section-label">Capabilities</span>
+      <h2 class="section-title">What your assistant can do</h2>
+      <p class="section-subtitle">Your assistant works with your farm records as you — looking things up, recording them, and pulling reports.</p>
+
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <span class="feature-icon">🐄</span>
+          <h3>Herd &amp; animals</h3>
+          <p>Look up animals, search by tag, add animals, update details, bulk edit from a photo of handwritten notes.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">📋</span>
+          <h3>Records</h3>
+          <p>Weights, sales, deaths, vet records, and corrections to a record you already entered.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">📍</span>
+          <h3>Locations &amp; groups</h3>
+          <p>List groups, create one, move animals in or out, backdate a move, read move history.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🐂</span>
+          <h3>Breeding</h3>
+          <p>Bull turnout and pull, pregnancy checks, expected calving dates, calving season summary.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">📊</span>
+          <h3>Reports</h3>
+          <p>Herd summary, herd value, market prices and comparison, calving intervals, earnings, deaths, weaning.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">💰</span>
+          <h3>Accounting</h3>
+          <p>Expenses with a receipt attached, mileage, shared costs, tax summary and tax checklist.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TRY SAYING -->
+  <section class="features">
+    <div class="section-inner">
+      <span class="section-label">Examples</span>
+      <h2 class="section-title">Try saying</h2>
+
+      <div class="features-grid">
+        <div class="quote-box">&ldquo;What&rsquo;s my herd count by group right now, and which cows are overdue for calving?&rdquo;</div>
+        <div class="quote-box">&ldquo;Record these weights from my weigh sheet photo, then show me the calves below target.&rdquo;</div>
+        <div class="quote-box">&ldquo;Give me a Schedule F style summary of this year&rsquo;s expenses, with anything missing a receipt.&rdquo;</div>
+        <div class="quote-box">&ldquo;I have 40 new animals to load — here&rsquo;s the list, check it first and tell me what&rsquo;s wrong.&rdquo;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO CONNECT -->
+  <section class="features" id="connect">
+    <div class="section-inner">
+      <span class="section-label">Setup</span>
+      <h2 class="section-title">How to connect</h2>
+      <p class="section-subtitle">Three steps, and you&rsquo;re talking to your herd.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Create your farm account</h3>
+          <p>Free 14-day trial, no credit card. <a href="https://cowqlator.lovable.app/signup" style="color:var(--green-dark);font-weight:600;">Create your free farm account →</a></p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Add Cow-Q-Lator to your assistant</h3>
+          <p>Paste the address below into your assistant&rsquo;s custom connector or MCP server settings.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Sign in and ask</h3>
+          <p>Sign in with your Cow-Q-Lator account when asked, then ask your assistant something about your herd.</p>
+        </div>
+      </div>
+
+      <div class="connect-block" style="margin-top:3rem;">
+        <h3 style="margin-bottom:1rem;">Your connection address</h3>
+        <div class="copy-box">
+          <code id="mcp-endpoint">https://tbriukdlfsbxebpxrbjc.supabase.co/functions/v1/mcp</code>
+          <button class="copy-btn" onclick="copyText('mcp-endpoint', this)">Copy</button>
+        </div>
+        <div class="copy-box">
+          <pre><code id="mcp-json">{
+  "mcpServers": {
+    "cow-q-lator": {
+      "url": "https://tbriukdlfsbxebpxrbjc.supabase.co/functions/v1/mcp"
+    }
+  }
+}</code></pre>
+          <button class="copy-btn" onclick="copyText('mcp-json', this)">Copy</button>
+        </div>
+        <p><strong>ChatGPT:</strong> add it under Settings → Connectors. (<a href="https://help.openai.com/en/articles/11487777-connectors" style="color:var(--green-dark);font-weight:600;">ChatGPT connectors help</a>)</p>
+        <p><strong>Claude:</strong> add it as a custom connector. (<a href="https://support.anthropic.com/en/articles/11178166" style="color:var(--green-dark);font-weight:600;">Claude custom connectors help</a>)</p>
+        <p><strong>Gemini:</strong> add the MCP server in Gemini&rsquo;s settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="features">
+    <div class="section-inner">
+      <span class="section-label">Privacy</span>
+      <h2 class="section-title">Your farm stays yours.</h2>
+      <p class="plain-narrow">Your assistant only sees your farm&rsquo;s records, as you. It signs in with your Cow-Q-Lator account and can only reach the farm you have access to.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="features">
+    <div class="section-inner">
+      <span class="section-label">Questions</span>
+      <h2 class="section-title">Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Do I need a Cow-Q-Lator account?</h3>
+        <p>Yes — create a free farm account first. The 14-day trial needs no credit card.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which assistants work with it?</h3>
+        <p>Any MCP-compatible assistant, including Claude, ChatGPT, and Gemini.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can it change my records?</h3>
+        <p>Yes. It can add, edit, and view records as you — that is the point. Only connect an assistant you trust, and only with your own account.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <h2>Ready to talk to your herd?</h2>
+    <p>Start your free 14-day trial today. No credit card required — just you and your herd.</p>
+    <a href="https://cowqlator.lovable.app/signup" class="btn-primary" style="font-size:1.05rem; padding: 0.9rem 2.2rem;">
+      Create your free farm account
+    </a>
+    <p style="margin-top:1rem; font-size:0.83rem; opacity:0.6;">Then $15/mo Starter or $20/mo Pro. Cancel anytime.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+          <img src="/logo.jpg" alt="Cow-Q-Lator" class="nav-logo-icon" />
+          <span class="nav-logo-text">Cow-Q-Lator</span>
+        </a>
+        <p>Ranch management software built for working operations of every size.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Product</h4>
+        <a href="https://cowqlator.lovable.app/signup">Start Free Trial</a>
+        <a href="https://cowqlator.lovable.app">Sign In</a>
+        <a href="/#features">Features</a>
+        <a href="/ai-assistant">AI Assistant</a>
+        <a href="/help">Help</a>
+      </div>
+      <div class="footer-links">
+        <h4>Plans</h4>
+        <a href="https://cowqlator.lovable.app/signup">Starter — $15/mo</a>
+        <a href="https://cowqlator.lovable.app/signup">Pro — $20/mo</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cow-Q-Lator. All rights reserved.</span>
+      <span>cowqlator.com</span>
+    </div>
+  </footer>
+
+  <script>
+    function copyText(id, btn) {
+      var el = document.getElementById(id);
+      var text = el.innerText;
+      function done() {
+        var old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = old; }, 2000);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    }
+  </script>
+
+</body>
+</html>
