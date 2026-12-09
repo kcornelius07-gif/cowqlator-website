@@ -207,6 +207,18 @@
       transition: background 0.2s;
     }
     .nav-cta:hover { background: var(--brown-mid); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-link {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-link:hover { color: var(--brown-dark); }
 
     /* ── HERO ── */
     .hero {
@@ -322,11 +334,13 @@
       background: var(--cream-dark);
       border-bottom: 1px solid var(--sand);
       padding: 1rem 2rem;
-      text-align: center;
+      text-align: left;
     }
     .proof-bar p {
       font-size: 0.88rem;
       color: var(--text-light);
+      max-width: 1100px;
+      margin: 0 auto;
     }
     .proof-bar strong { color: var(--text-mid); }
 
@@ -337,9 +351,9 @@
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--green-mid);
+      color: var(--green-dark);
       margin-bottom: 0.75rem;
     }
     .section-title {
@@ -347,7 +361,8 @@
       font-size: clamp(1.8rem, 4vw, 2.6rem);
       font-weight: 700;
       color: var(--brown-dark);
-      line-height: 1.2;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
       margin-bottom: 1rem;
     }
     .section-subtitle {
@@ -372,11 +387,32 @@
       transition: box-shadow 0.2s, transform 0.2s;
     }
     .feature-card:hover { box-shadow: 0 8px 32px rgba(92,61,30,0.1); transform: translateY(-3px); }
-    .feature-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
+    .feature-rule {
       display: block;
+      width: 36px;
+      height: 3px;
+      background: var(--green-mid);
+      border-radius: 2px;
+      margin-bottom: 1.1rem;
     }
+    .pro-pill {
+      font-size: 0.7rem;
+      background: var(--green-dark);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      vertical-align: middle;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .feature-link {
+      color: var(--green-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .feature-link:hover { text-decoration: underline; }
     .feature-card h3 {
       font-family: 'Playfair Display', serif;
       font-size: 1.2rem;
@@ -546,6 +582,8 @@
       max-width: 480px;
       margin: 0 auto 2rem;
     }
+    .btn-large { font-size: 1.05rem; padding: 0.9rem 2.2rem; }
+    .cta-note { margin-top: 1rem; font-size: 0.83rem; opacity: 0.75; }
 
     /* ── FOOTER ── */
     footer {
@@ -740,15 +778,6 @@
       position: relative;
       overflow: hidden;
     }
-    .hv-card::before {
-      content: '📈';
-      position: absolute;
-      font-size: 9rem;
-      opacity: 0.06;
-      right: -1.5rem;
-      bottom: -2rem;
-      pointer-events: none;
-    }
     .hv-stat {
       display: flex;
       flex-direction: column;
@@ -760,9 +789,12 @@
       gap: 1rem;
     }
     .hv-stat-icon {
-      font-size: 1.6rem;
+      width: 10px;
+      height: 10px;
+      background: var(--sand);
+      transform: rotate(45deg);
       flex-shrink: 0;
-      margin-top: 0.05rem;
+      margin-top: 0.45rem;
     }
     .hv-stat-item h4 {
       font-family: 'Playfair Display', serif;
@@ -780,8 +812,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: var(--green-mid);
-      color: white;
+      background: var(--sand);
+      color: var(--brown-dark);
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.72rem;
@@ -789,6 +821,12 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-bottom: 1rem;
+    }
+    .hv-intro {
+      color: var(--text-mid);
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
     }
     .hv-detail-list {
       list-style: none;
@@ -848,11 +886,11 @@
         <img src="logo.png" alt="Cow-Q-Lator" class="nav-logo-icon" />
         <span class="nav-logo-text">Cow-Q-Lator</span>
       </a>
-      <div style="display:flex;align-items:center;gap:1.5rem;">
-        <a href="/ai-assistant" style='font-size:0.9rem;color:var(--text-light);text-decoration:none;font-weight:500;'>AI Assistant</a>
-        <a href="#market" style='font-size:0.9rem;color:var(--text-light);text-decoration:none;font-weight:500;'>Market Prices</a>
-        <a href='/help' style='font-size:0.9rem;color:var(--text-light);text-decoration:none;font-weight:500;'>Help</a>
-        <a href="https://cowqlator.lovable.app" style='font-size:0.9rem;color:var(--text-light);text-decoration:none;font-weight:500;'>Sign in</a>
+      <div class="nav-links">
+        <a href="/ai-assistant" class="nav-link">AI Assistant</a>
+        <a href="#market" class="nav-link">Market Prices</a>
+        <a href='/help' class="nav-link">Help</a>
+        <a href="https://cowqlator.lovable.app" class="nav-link">Sign in</a>
         <a href="https://cowqlator.lovable.app/signup" class="nav-cta">Start Free Trial →</a>
       </div>
     </div>
@@ -894,7 +932,7 @@
       <div class="features-grid">
 
         <div class="feature-card">
-          <span class="feature-icon">🐄</span>
+          <span class="feature-rule"></span>
           <h3>Animal Management</h3>
           <p>Your entire herd at your fingertips. Track every animal from birth to sale with detailed profiles and history.</p>
           <ul>
@@ -906,7 +944,7 @@
         </div>
 
         <div class="feature-card">
-          <span class="feature-icon">💉</span>
+          <span class="feature-rule"></span>
           <h3>Vet Records</h3>
           <p>Never lose track of treatments, vaccinations, or medications again. Full medical history for every animal.</p>
           <ul>
@@ -918,7 +956,7 @@
         </div>
 
         <div class="feature-card">
-          <span class="feature-icon">💰</span>
+          <span class="feature-rule"></span>
           <h3>Sale Planner</h3>
           <p>Plan and track every sale with projected income, actual results, and market timing tools built right in.</p>
           <ul>
@@ -930,7 +968,7 @@
         </div>
 
         <div class="feature-card">
-          <span class="feature-icon">📊</span>
+          <span class="feature-rule"></span>
           <h3>Reports</h3>
           <p>Generate reports for your records, lender, or tax preparer — all from your live herd data.</p>
           <ul>
@@ -942,7 +980,7 @@
         </div>
 
         <div class="feature-card">
-          <span class="feature-icon">📅</span>
+          <span class="feature-rule"></span>
           <h3>Farm Timeline & Reminders</h3>
           <p>Stay on top of every task, calving due date, and seasonal job with a ranch-wide calendar.</p>
           <ul>
@@ -954,8 +992,8 @@
         </div>
 
         <div class="feature-card">
-          <span class="feature-icon">🔧</span>
-          <h3>Equipment & Accounting <span style="font-size:0.7rem;background:var(--green-mid);color:#fff;padding:2px 7px;border-radius:999px;vertical-align:middle;font-family:Inter,sans-serif;font-weight:600;">Pro</span></h3>
+          <span class="feature-rule"></span>
+          <h3>Equipment & Accounting <span class="pro-pill">Pro</span></h3>
           <p>Track equipment maintenance, depreciation, and full ranch accounting — all connected to your operation.</p>
           <ul>
             <li>Equipment profiles & service logs</li>
@@ -966,8 +1004,8 @@
         </div>
 
         <div class="feature-card">
-          <span class="feature-icon">📈</span>
-          <h3>Herd Value & Market Pricing <span style="font-size:0.7rem;background:var(--green-mid);color:#fff;padding:2px 7px;border-radius:999px;vertical-align:middle;font-family:Inter,sans-serif;font-weight:600;">Pro</span></h3>
+          <span class="feature-rule"></span>
+          <h3>Herd Value & Market Pricing <span class="pro-pill">Pro</span></h3>
           <p>Know exactly what your herd is worth and how it stacks up against current market prices — straight from USDA data.</p>
           <ul>
             <li>Live herd value calculator</li>
@@ -978,7 +1016,7 @@
         </div>
 
         <div class="feature-card">
-          <span class="feature-icon">🤖</span>
+          <span class="feature-rule"></span>
           <h3>AI Assistant</h3>
           <p>Talk to your herd. Connect Claude, ChatGPT, or Gemini and add, edit, and view your cattle records right from inside your assistant.</p>
           <ul>
@@ -987,7 +1025,7 @@
             <li>Ask for reports, herd counts &amp; calving lists</li>
             <li>Your assistant only sees your farm</li>
           </ul>
-          <p style="margin-top:1rem;"><a href="/ai-assistant" style="color:var(--green-dark);font-weight:600;">Learn more →</a></p>
+          <p style="margin-top:1rem;"><a href="/ai-assistant" class="feature-link">Learn more →</a></p>
         </div>
 
       </div>
@@ -1004,7 +1042,7 @@
       <div class="hv-grid">
 
         <div>
-          <p style="color:var(--text-mid);line-height:1.8;font-size:1rem;margin-bottom:1.75rem;">
+          <p class="hv-intro">
             Most ranchers guess what their herd is worth. With Cow-Q-Lator's Herd Value feature, you <em>know</em>. Connect up to <strong>5 of your local sale barns</strong> from the USDA Agricultural Marketing Service report feed, and Cow-Q-Lator automatically pulls the latest average $/cwt pricing by animal category. Apply those market averages to your actual herd weights and get a real-time estimated herd value — broken down by owner, category, and individual animal.
           </p>
           <ul class="hv-detail-list">
@@ -1018,24 +1056,24 @@
         </div>
 
         <div class="hv-card">
-          <span class="hv-pro-badge">⭐ Pro</span>
+          <span class="hv-pro-badge">Pro</span>
           <div class="hv-stat">
             <div class="hv-stat-item">
-              <span class="hv-stat-icon">🏪</span>
+              <span class="hv-stat-icon"></span>
               <div>
                 <h4>Up to 5 Local Sale Barns</h4>
                 <p>Choose the markets you sell through. Cow-Q-Lator pulls USDA AMS report data for each one and uses their averages to price your specific animal categories.</p>
               </div>
             </div>
             <div class="hv-stat-item">
-              <span class="hv-stat-icon">🐄</span>
+              <span class="hv-stat-icon"></span>
               <div>
                 <h4>Priced by Category, Not Just "Cattle"</h4>
                 <p>Bred heifers aren't priced the same as cull cows. Your herd value reflects those differences — because the market does too.</p>
               </div>
             </div>
             <div class="hv-stat-item">
-              <span class="hv-stat-icon">⚡</span>
+              <span class="hv-stat-icon"></span>
               <div>
                 <h4>Real-Time Estimates</h4>
                 <p>As USDA reports update and as you log new weights, your estimated herd value updates with them. No manual math, no spreadsheet formulas, no guessing.</p>
@@ -1419,10 +1457,10 @@
   <section class="cta-band">
     <h2>Ready to get organized?</h2>
     <p>Start your free 14-day trial today. No credit card required — just you and your herd.</p>
-    <a href="https://cowqlator.lovable.app/signup" class="btn-primary" style="font-size:1.05rem; padding: 0.9rem 2.2rem;">
+    <a href="https://cowqlator.lovable.app/signup" class="btn-primary btn-large">
       Create your free farm account
     </a>
-    <p style="margin-top:1rem; font-size:0.83rem; opacity:0.6;">Then $15/mo Starter or $20/mo Pro. Cancel anytime.</p>
+    <p class="cta-note">Then $15/mo Starter or $20/mo Pro. Cancel anytime.</p>
   </section>
 
   <!-- FOOTER -->
