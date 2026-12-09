@@ -120,8 +120,30 @@
     }
     .hero-inner {
       position: relative;
-      max-width: 760px;
+      max-width: 1080px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      text-align: left;
+    }
+    .hero-logo {
+      height: 220px;
+      width: auto;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 4px 20px rgba(0,0,0,0.3));
+      transform: rotate(-4deg);
+    }
+    .hero-copy {
+      flex: 1;
+      min-width: 0;
+    }
+    .hero-copy p {
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .hero-copy .hero-actions {
+      justify-content: flex-start;
     }
     .hero-badge {
       display: inline-flex;
@@ -620,6 +642,10 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-inner { flex-direction: column; text-align: center; gap: 1.25rem; }
+      .hero-logo { height: 160px; }
+      .hero-copy p { margin-left: auto; margin-right: auto; }
+      .hero-copy .hero-actions { justify-content: center; }
     }
     @media (max-width: 640px) {
       .nav-inner { padding: 0; }
@@ -671,7 +697,8 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-inner">
-      <img src="/logo.png" alt="Cow-Q-Lator Logo" style="height:220px;width:auto;margin-bottom:1.5rem;filter:drop-shadow(0 4px 20px rgba(0,0,0,0.3));transform:rotate(-4deg);" />
+      <img src="/logo.png" alt="Cow-Q-Lator Logo" class="hero-logo" />
+      <div class="hero-copy">
       <div class="hero-badge">🤖 &nbsp;Works with Claude, ChatGPT &amp; Gemini</div>
       <h1>Talk to your herd.</h1>
       <p>Cow-Q-Lator now connects to your AI assistant — Claude, ChatGPT, Gemini, and more. Add, edit, and view your cattle records right from inside the LLM.</p>
@@ -684,6 +711,7 @@
         </a>
       </div>
       <p class="hero-note">14-day free trial. No credit card required.</p>
+      </div>
     </div>
   </section>
 
