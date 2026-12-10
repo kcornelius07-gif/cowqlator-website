@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cow-Q-Lator — Ranch Management Software</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="description" content="The ranch management software built for real ranchers. Track animals, vet records, sales, and more — all in one place." />
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cow-Q-Lator — Ranch Management Software" />
+  <meta property="og:description" content="Track animals, vet records, sales, and more. Built for real ranchers." />
+  <meta property="og:url" content="https://cowqlator.com" />
+  <meta property="og:image" content="https://cowqlator.com/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Cow-Q-Lator — Ranch Management Software" />
+  <meta name="twitter:description" content="Track animals, vet records, sales, and more. Built for real ranchers." />
+  <meta name="twitter:image" content="https://cowqlator.com/logo.png" />
+  <!-- Canonical -->
+  <link rel="canonical" href="https://cowqlator.com/" />
+  <!-- Schema: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Cow-Q-Lator",
+    "url": "https://cowqlator.com",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Agriculture Management Software",
+    "operatingSystem": "Web, iOS, Android",
+    "description": "Ranch management software for livestock producers. Track animals, vet records, weights, calving, sales, shared costs, equipment, and farm financials — all in one place.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Starter Plan",
+        "price": "15.00",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "15.00",
+          "priceCurrency": "USD",
+          "unitCode": "MON"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Plan",
+        "price": "20.00",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "20.00",
+          "priceCurrency": "USD",
+          "unitCode": "MON"
+        }
+      }
+    ],
+    "featureList": [
+      "Livestock animal tracking and herd management",
+      "Veterinary records and vaccination tracking",
+      "Cattle sale planning and income projection",
+      "Calving records and bull exposure group tracking",
+      "Shared cost allocation across animals",
+      "Pasture and location management with fertilizer calculator",
+      "Farm timeline with calving and sale reminders",
+      "Equipment tracking and depreciation (Pro)",
+      "Ranch accounting and cost allocation (Pro)",
+      "USDA market price integration (Pro)",
+      "Live herd value calculator (Pro)",
+      "Multi-user access with role-based permissions",
+      "14-day free trial",
+      "AI assistant (MCP) connection for Claude, ChatGPT, and Gemini"
+    ],
+    "screenshot": "https://cowqlator.com/logo.png",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "reviewCount": "1"
+    }
+  }
+  </script>
+  <!-- Schema: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Cow-Q-Lator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cow-Q-Lator is ranch management software for livestock producers. It helps ranchers track animals, vet records, calving dates, planned sales, shared costs, equipment, and farm financials — all in one web-based application accessible from any device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does Cow-Q-Lator cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cow-Q-Lator offers two plans: Starter at $15 per month and Pro at $20 per month. Both plans include a 14-day free trial with no credit card required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What features does Cow-Q-Lator include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cow-Q-Lator includes animal tracking, vet records, weight history, calving records, bull exposure group tracking, sale planning, shared cost groups, pasture location management with fertilizer cost calculator, farm timeline, reminders, and multi-user access. Pro adds accounting, equipment tracking, live herd value calculator, USDA market price data, and market comparison tools."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Cow-Q-Lator available on mobile?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Cow-Q-Lator is a progressive web app that works on any device — phone, tablet, or desktop. No app download required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can multiple people use one Cow-Q-Lator farm account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can invite ranch hands, co-owners, and accountants to your farm with role-based access. Admins have full access, Ranch Hands can manage animal records, and Viewers have read-only access."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown-dark:   #5C3D1E;
+      --brown-mid:    #8B5E3C;
+      --brown-light:  #C4956A;
+      --cream:        #FAF3E0;
+      --cream-dark:   #F0E4C8;
+      --green-dark:   #3A5C3A;
+      --green-mid:    #567D56;
+      --green-light:  #A8C5A0;
+      --sand:         #D4B896;
+      --text-dark:    #2C1A0E;
+      --text-mid:     #5C3D1E;
+      --text-light:   #8B6B4A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 243, 224, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--cream-dark);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--brown-mid); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-link {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-link:hover { color: var(--brown-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(rgba(30, 20, 10, 0.55), rgba(30, 20, 10, 0.45)), url("hero-ranch.jpg") center 35%/cover no-repeat;
+      color: var(--cream);
+      padding: 6rem 2rem 5rem;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      text-align: left;
+    }
+    .hero-logo {
+      height: 220px;
+      width: auto;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 4px 20px rgba(0,0,0,0.3));
+      transform: rotate(-4deg);
+    }
+    .hero-copy {
+      flex: 1;
+      min-width: 0;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--cream);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      color: var(--sand);
+    }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      opacity: 0.92;
+      max-width: 560px;
+      margin: 0 0 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      color: var(--brown-dark);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--cream);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 2px solid rgba(255,255,255,0.4);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); }
+    .btn-ai {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+      color: var(--cream);
+    }
+    .btn-ai:hover { background: var(--green-mid); border-color: var(--green-mid); }
+    .hero-note {
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      opacity: 0.75;
+    }
+
+    /* ── SOCIAL PROOF BAR ── */
+    .proof-bar {
+      background: var(--cream-dark);
+      border-bottom: 1px solid var(--sand);
+      padding: 1rem 2rem;
+      text-align: left;
+    }
+    .proof-bar p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .proof-bar strong { color: var(--text-mid); }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      max-width: 560px;
+    }
+
+    /* ── FEATURES ── */
+    .features { background: var(--cream); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid var(--cream-dark);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 8px 32px rgba(92,61,30,0.1); transform: translateY(-3px); }
+    .feature-rule {
+      display: block;
+      width: 36px;
+      height: 3px;
+      background: var(--green-mid);
+      border-radius: 2px;
+      margin-bottom: 1.1rem;
+    }
+    .pro-pill {
+      font-size: 0.7rem;
+      background: var(--green-dark);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      vertical-align: middle;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .feature-link {
+      color: var(--green-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .feature-link:hover { text-decoration: underline; }
+    .feature-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 0.6rem;
+    }
+    .feature-card p {
+      font-size: 0.93rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+    .feature-card ul {
+      list-style: none;
+      margin-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .feature-card ul li {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .feature-card ul li::before {
+      content: '✓';
+      color: var(--green-mid);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── MARKET PRICES ── */
+    .market { background: var(--cream); }
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .market-card {
+      background: #fff;
+      border: 1px solid var(--cream-dark);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .market-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 0.2rem;
+    }
+    .market-card .market-meta {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+    .market-price { margin-bottom: 0.9rem; }
+    .market-price-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+    .market-price-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .market-price-value span { font-size: 0.85rem; font-weight: 400; color: var(--text-light); }
+    .market-price-sub { font-size: 0.82rem; color: var(--text-light); }
+    .market-change { font-size: 0.85rem; font-weight: 600; }
+    .market-change.up { color: var(--green-dark); }
+    .market-change.down { color: #A33B2E; }
+    .market-change.flat { color: var(--text-light); font-weight: 400; }
+    .market-none { font-size: 0.9rem; color: var(--text-light); font-style: italic; }
+    .market-chart {
+      background: #fff;
+      border: 1px solid var(--cream-dark);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .market-chart h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 0.25rem;
+    }
+    .market-chart-sub { font-size: 0.85rem; color: var(--text-light); margin-bottom: 1rem; }
+    .market-toggle { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .market-toggle button {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--sand);
+      background: var(--cream);
+      color: var(--text-mid);
+      cursor: pointer;
+    }
+    .market-toggle button.active { background: var(--brown-dark); color: var(--cream); border-color: var(--brown-dark); }
+    .market-chart svg { width: 100%; height: auto; display: block; }
+    .market-note { font-size: 0.85rem; color: var(--text-light); margin-top: 1.5rem; line-height: 1.6; }
+    .market-note a { color: var(--green-dark); font-weight: 600; }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--brown-dark); color: var(--cream); }
+    .how .section-title { color: var(--cream); }
+    .how .section-label { color: var(--sand); }
+    .how .section-subtitle { color: rgba(250,243,224,0.7); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .step {
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--sand);
+      color: var(--brown-dark);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--cream);
+    }
+    .step p { font-size: 0.9rem; opacity: 0.75; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, var(--green-dark), var(--brown-mid));
+      text-align: center;
+      padding: 5rem 2rem;
+      color: var(--cream);
+    }
+    .cta-band h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .cta-band p {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+    .btn-large { font-size: 1.05rem; padding: 0.9rem 2.2rem; }
+    .cta-note { margin-top: 1rem; font-size: 0.83rem; opacity: 0.75; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      color: rgba(250,243,224,0.6);
+      padding: 3rem 2rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-brand .nav-logo-text { color: var(--cream); font-size: 1.1rem; }
+    .footer-brand p { font-size: 0.85rem; margin-top: 0.5rem; max-width: 240px; line-height: 1.6; }
+    .footer-links h4 {
+      color: var(--cream);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .footer-links a {
+      display: block;
+      color: rgba(250,243,224,0.6);
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 0.4rem;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ── CAROUSEL ── */
+    .gallery { background: var(--cream-dark); padding-bottom: 5rem; }
+    .carousel-outer {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-top: 3rem;
+    }
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      background: var(--text-dark);
+      height: 72vh;
+      max-height: 780px;
+      min-height: 360px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 8px 48px rgba(44,26,14,0.28);
+    }
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      flex-shrink: 0;
+      background: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .carousel-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(44,26,14,0.82) 0%, rgba(44,26,14,0.2) 60%, transparent 100%);
+      color: var(--cream);
+      padding: 3rem 1.75rem 1.4rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .carousel-pause-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(44,26,14,0.72);
+      color: var(--cream);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .carousel-wrapper.paused .carousel-pause-indicator { opacity: 1; }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(250,243,224,0.92);
+      color: var(--brown-dark);
+      border: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.22);
+      transition: background 0.2s, transform 0.15s;
+      z-index: 10;
+      line-height: 1;
+    }
+    .carousel-btn:hover { background: var(--cream); transform: translateY(-50%) scale(1.1); }
+    .carousel-btn-prev { left: 1.1rem; }
+    .carousel-btn-next { right: 1.1rem; }
+    .carousel-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: var(--sand);
+      width: 0%;
+      z-index: 5;
+      border-radius: 0 2px 2px 0;
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 1.4rem;
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sand);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .carousel-dot.active { background: var(--brown-dark); transform: scale(1.35); }
+    .carousel-hint {
+      text-align: center;
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--text-light);
+      opacity: 0.7;
+    }
+
+    /* ── HERD VALUE SPOTLIGHT ── */
+    .herd-value-spotlight { background: var(--cream); border-top: 3px solid var(--cream-dark); border-bottom: 3px solid var(--cream-dark); }
+    .hv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .hv-card {
+      background: linear-gradient(145deg, var(--brown-dark) 0%, var(--green-dark) 100%);
+      border-radius: 16px;
+      padding: 2.5rem;
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hv-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .hv-stat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .hv-stat-icon {
+      width: 10px;
+      height: 10px;
+      background: var(--sand);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      margin-top: 0.45rem;
+    }
+    .hv-stat-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sand);
+      margin-bottom: 0.3rem;
+    }
+    .hv-stat-item p {
+      font-size: 0.88rem;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+    .hv-pro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--sand);
+      color: var(--brown-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .hv-intro {
+      color: var(--text-mid);
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .hv-detail-list {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .hv-detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.55;
+    }
+    .hv-detail-list li::before {
+      content: '✓';
+      color: var(--green-mid);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    @media (max-width: 800px) {
+      .hv-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-inner { flex-direction: column; text-align: center; gap: 1.25rem; }
+      .hero-logo { height: 160px; }
+      .hero-copy p { margin-left: auto; margin-right: auto; }
+      .hero-copy .hero-actions { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 1rem; background: var(--cream); }
+      .nav-inner { padding: 0.6rem 0; height: auto; flex-wrap: wrap; row-gap: 0.5rem; }
+      .nav-logo { flex-shrink: 0; }
+      .nav-logo-text { white-space: nowrap; font-size: 1.05rem; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; row-gap: 0.35rem; }
+      .nav-cta { white-space: nowrap; padding: 0.45rem 0.9rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .footer-inner { flex-direction: column; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 400px) {
+      .steps { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <img src="logo.png" alt="Cow-Q-Lator" class="nav-logo-icon" />
+        <span class="nav-logo-text">Cow-Q-Lator</span>
+      </a>
+      <div class="nav-links">
+        <a href="/ai-assistant" class="nav-link">AI Assistant</a>
+        <a href="#market" class="nav-link">Market Prices</a>
+        <a href='/help' class="nav-link">Help</a>
+        <a href="https://cowqlator.lovable.app" class="nav-link">Sign in</a>
+        <a href="https://cowqlator.lovable.app/signup" class="nav-cta">Start Free Trial →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <img src="logo.png" alt="Cow-Q-Lator Logo" class="hero-logo" />
+      <div class="hero-copy">
+      <div class="hero-badge">Built for ranchers, by ranchers</div>
+      <h1>Your whole herd,<br /><span>every record, one place.</span></h1>
+      <p>Cow-Q-Lator brings your herd records, vet history, sale planning, and ranch finances into one simple tool — accessible from anywhere on the farm.</p>
+      <div class="hero-actions">
+        <a href="https://cowqlator.lovable.app/signup" class="btn-primary">
+          Start your free 14-day trial
+        </a>
+        <a href="/ai-assistant" class="btn-secondary btn-ai">
+          Talk to your herd
+        </a>
+      </div>
+      <p class="hero-note">No credit card required. Cancel anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF BAR -->
+  <div class="proof-bar">
+    <p>Starter plan from <strong>$15/month</strong> &nbsp;·&nbsp; Pro plan from <strong>$20/month</strong> &nbsp;·&nbsp; 14-day free trial on every account</p>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="section-inner">
+      <span class="section-label">Features</span>
+      <h2 class="section-title">Everything your ranch needs,<br />nothing it doesn't.</h2>
+      <p class="section-subtitle">From daily headcounts to year-end reports, Cow-Q-Lator keeps your operation organized and running smooth.</p>
+
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <span class="feature-rule"></span>
+          <h3>Animal Management</h3>
+          <p>Your entire herd at your fingertips. Track every animal from birth to sale with detailed profiles and history.</p>
+          <ul>
+            <li>Individual animal profiles & tags</li>
+            <li>Weight & growth tracking</li>
+            <li>Breeding & calving records</li>
+            <li>Location & pasture assignment</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-rule"></span>
+          <h3>Vet Records</h3>
+          <p>Never lose track of treatments, vaccinations, or medications again. Full medical history for every animal.</p>
+          <ul>
+            <li>Vaccination schedules & reminders</li>
+            <li>Treatment logs with dosage</li>
+            <li>Vet visit history</li>
+            <li>Withdrawal period tracking</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-rule"></span>
+          <h3>Sale Planner</h3>
+          <p>Plan and track every sale with projected income, actual results, and market timing tools built right in.</p>
+          <ul>
+            <li>Sale date & price tracking</li>
+            <li>Weight projections at sale</li>
+            <li>Income forecasting</li>
+            <li>Buyer & market notes</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-rule"></span>
+          <h3>Reports</h3>
+          <p>Generate reports for your records, lender, or tax preparer — all from your live herd data.</p>
+          <ul>
+            <li>Inventory reports</li>
+            <li>Income & expense summaries</li>
+            <li>Export-ready data</li>
+            <li>Sale history & performance</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-rule"></span>
+          <h3>Farm Timeline & Reminders</h3>
+          <p>Stay on top of every task, calving due date, and seasonal job with a ranch-wide calendar.</p>
+          <ul>
+            <li>Calving & breeding due dates</li>
+            <li>Custom reminders</li>
+            <li>Farm timeline view</li>
+            <li>Overdue alerts</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-rule"></span>
+          <h3>Equipment & Accounting <span class="pro-pill">Pro</span></h3>
+          <p>Track equipment maintenance, depreciation, and full ranch accounting — all connected to your operation.</p>
+          <ul>
+            <li>Equipment profiles & service logs</li>
+            <li>Depreciation tracking</li>
+            <li>Cost allocation to programs</li>
+            <li>Priority support</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-rule"></span>
+          <h3>Herd Value & Market Pricing <span class="pro-pill">Pro</span></h3>
+          <p>Know exactly what your herd is worth and how it stacks up against current market prices — straight from USDA data.</p>
+          <ul>
+            <li>Live herd value calculator</li>
+            <li>USDA market price integration</li>
+            <li>Market comparison tools</li>
+            <li>Price per pound by category</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-rule"></span>
+          <h3>AI Assistant</h3>
+          <p>Talk to your herd. Connect Claude, ChatGPT, or Gemini and add, edit, and view your cattle records right from inside your assistant.</p>
+          <ul>
+            <li>Works with Claude, ChatGPT &amp; Gemini</li>
+            <li>Record weights, sales &amp; vet visits by talking</li>
+            <li>Ask for reports, herd counts &amp; calving lists</li>
+            <li>Your assistant only sees your farm</li>
+          </ul>
+          <p style="margin-top:1rem;"><a href="/ai-assistant" class="feature-link">Learn more →</a></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HERD VALUE SPOTLIGHT -->
+  <section class="herd-value-spotlight">
+    <div class="section-inner">
+      <span class="section-label">Pro Feature Spotlight</span>
+      <h2 class="section-title">Know What Your Herd Is Worth — Right Now</h2>
+      <p class="section-subtitle">Connect to live USDA market data from your local sale barns and get a real-time estimated value of your entire herd, priced by category.</p>
+
+      <div class="hv-grid">
+
+        <div>
+          <p class="hv-intro">
+            Most ranchers guess what their herd is worth. With Cow-Q-Lator's Herd Value feature, you <em>know</em>. Connect up to <strong>5 of your local sale barns</strong> from the USDA Agricultural Marketing Service report feed, and Cow-Q-Lator automatically pulls the latest average $/cwt pricing by animal category. Apply those market averages to your actual herd weights and get a real-time estimated herd value — broken down by owner, category, and individual animal.
+          </p>
+          <ul class="hv-detail-list">
+            <li>Connect up to 5 local sale barns directly from the USDA AMS Market Report feed</li>
+            <li>Pulls average $/cwt pricing by category — cows, bulls, calves, feeders, and more</li>
+            <li>Applies current market averages to your animals' actual recorded weights automatically</li>
+            <li>Calculates estimated herd value in real time, broken down by owner and category</li>
+            <li>Compare your herd's value against local market benchmarks with the Market Comparison tool</li>
+            <li>Included with the Pro plan — no extra charge</li>
+          </ul>
+        </div>
+
+        <div class="hv-card">
+          <span class="hv-pro-badge">Pro</span>
+          <div class="hv-stat">
+            <div class="hv-stat-item">
+              <span class="hv-stat-icon"></span>
+              <div>
+                <h4>Up to 5 Local Sale Barns</h4>
+                <p>Choose the markets you sell through. Cow-Q-Lator pulls USDA AMS report data for each one and uses their averages to price your specific animal categories.</p>
+              </div>
+            </div>
+            <div class="hv-stat-item">
+              <span class="hv-stat-icon"></span>
+              <div>
+                <h4>Priced by Category, Not Just "Cattle"</h4>
+                <p>Bred heifers aren't priced the same as cull cows. Your herd value reflects those differences — because the market does too.</p>
+              </div>
+            </div>
+            <div class="hv-stat-item">
+              <span class="hv-stat-icon"></span>
+              <div>
+                <h4>Real-Time Estimates</h4>
+                <p>As USDA reports update and as you log new weights, your estimated herd value updates with them. No manual math, no spreadsheet formulas, no guessing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CAROUSEL -->
+  <section class="gallery">
+    <div class="section-inner">
+      <span class="section-label">See It In Action</span>
+      <h2 class="section-title">Built for how ranchers actually work.</h2>
+      <p class="section-subtitle">Every screen designed to be fast, clear, and useful — whether you're in the barn or at the kitchen table.</p>
+
+    </div><!-- /section-inner -->
+
+    <div class="carousel-outer">
+      <div class="carousel-wrapper" id="carousel">
+        <div class="carousel-track" id="carouselTrack">
+
+          <div class="carousel-slide">
+            <img src="images/gallery/dashboard.png" alt="Farm Dashboard Overview" />
+            <div class="carousel-caption">Farm Dashboard</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/gallery/farm-timeline-calendar.png" alt="Farm Year Timeline" loading="lazy" />
+            <div class="carousel-caption">Farm Year Timeline</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/gallery/market-comparison.png" alt="USDA Market Comparison Chart" loading="lazy" />
+            <div class="carousel-caption">USDA Market Comparison</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/gallery/gallery-herd-value.png" alt="Herd Value by Owner" loading="lazy" />
+            <div class="carousel-caption">Herd Value</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/gallery/accounting-sch-f.png" alt="Schedule F Profit and Loss Report" loading="lazy" />
+            <div class="carousel-caption">Schedule F Reporting</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/gallery/shared-cost.png" alt="Shared Cost Groups — Heifer Weaning" loading="lazy" />
+            <div class="carousel-caption">Shared Cost Groups</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/gallery/star-rating-report.png" alt="Cow Star Rating Distribution" loading="lazy" />
+            <div class="carousel-caption">Star Ratings Report</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/gallery/sale-planner.png" alt="Sale Planner — Plan and organize animals for sale" loading="lazy" />
+            <div class="carousel-caption">Sale Planner</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/gallery/farm-timeline-list.png" alt="Farm Timeline List View" loading="lazy" />
+            <div class="carousel-caption">Farm Timeline — List View</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/gallery/animal-quick-panel.png" alt="Animal Quick Panel" loading="lazy" />
+            <div class="carousel-caption">Animal Quick Panel</div>
+          </div>
+
+        </div>
+
+        <!-- Prev / Next -->
+        <button class="carousel-btn carousel-btn-prev" id="carouselPrev" aria-label="Previous">&#8592;</button>
+        <button class="carousel-btn carousel-btn-next" id="carouselNext" aria-label="Next">&#8594;</button>
+
+        <!-- Pause indicator -->
+        <div class="carousel-pause-indicator">⏸</div>
+
+        <!-- Progress bar -->
+        <div class="carousel-progress" id="carouselProgress"></div>
+      </div>
+    </div><!-- /carousel-outer -->
+
+    <div class="section-inner">
+      <!-- Dot navigation -->
+      <div class="carousel-dots" id="carouselDots"></div>
+      <p class="carousel-hint">Click image to pause · Swipe or use arrows to navigate</p>
+    </div>
+
+  </section>
+
+  <script>
+    (function () {
+      var INTERVAL = 5000;
+      var track    = document.getElementById('carouselTrack');
+      var wrapper  = document.getElementById('carousel');
+      var progress = document.getElementById('carouselProgress');
+      var dotsEl   = document.getElementById('carouselDots');
+      var slides   = track.querySelectorAll('.carousel-slide');
+      var total    = slides.length;
+      var current  = 0;
+      var paused   = false;
+      var timer    = null;
+      var progAnim = null;
+
+      /* Build dots */
+      for (var i = 0; i < total; i++) {
+        var d = document.createElement('button');
+        d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', 'Slide ' + (i + 1));
+        d.dataset.index = i;
+        dotsEl.appendChild(d);
+      }
+      var dots = dotsEl.querySelectorAll('.carousel-dot');
+
+      function goTo(index) {
+        current = ((index % total) + total) % total;
+        track.style.transform = 'translateX(-' + (current * 100) + '%)';
+        dots.forEach(function (d, i) {
+          d.classList.toggle('active', i === current);
+        });
+        resetProgress();
+      }
+
+      function resetProgress() {
+        progress.style.transition = 'none';
+        progress.style.width = '0%';
+        if (!paused) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              progress.style.transition = 'width ' + INTERVAL + 'ms linear';
+              progress.style.width = '100%';
+            });
+          });
+        }
+      }
+
+      function startTimer() {
+        clearInterval(timer);
+        timer = setInterval(function () {
+          if (!paused) goTo(current + 1);
+        }, INTERVAL);
+      }
+
+      function setPaused(val) {
+        paused = val;
+        wrapper.classList.toggle('paused', paused);
+        if (paused) {
+          progress.style.transition = 'none';
+        } else {
+          resetProgress();
+        }
+      }
+
+      /* Click on wrapper = toggle pause */
+      wrapper.addEventListener('click', function () { setPaused(!paused); });
+
+      /* Prev / Next buttons (don't bubble to wrapper) */
+      document.getElementById('carouselPrev').addEventListener('click', function (e) {
+        e.stopPropagation();
+        setPaused(false);
+        goTo(current - 1);
+        startTimer();
+      });
+      document.getElementById('carouselNext').addEventListener('click', function (e) {
+        e.stopPropagation();
+        setPaused(false);
+        goTo(current + 1);
+        startTimer();
+      });
+
+      /* Dot clicks */
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setPaused(false);
+          goTo(parseInt(this.dataset.index));
+          startTimer();
+        });
+      });
+
+      /* Touch / swipe */
+      var touchX = 0;
+      wrapper.addEventListener('touchstart', function (e) {
+        touchX = e.touches[0].clientX;
+      }, { passive: true });
+      wrapper.addEventListener('touchend', function (e) {
+        var diff = touchX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) {
+          setPaused(false);
+          goTo(current + (diff > 0 ? 1 : -1));
+          startTimer();
+        }
+      });
+
+      /* Pause when tab is hidden, resume when visible */
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          clearInterval(timer);
+          progress.style.transition = 'none';
+        } else if (!paused) {
+          resetProgress();
+          startTimer();
+        }
+      });
+
+      goTo(0);
+      startTimer();
+    })();
+  </script>
+
+  <!-- MARKET PRICES -->
+  <section class="market" id="market">
+    <div class="section-inner">
+      <span class="section-label">Live Market Prices</span>
+      <h2 class="section-title">What your calves are bringing this week.</h2>
+      <p class="section-subtitle">Latest USDA sale-barn prices for feeder cattle near the farm, updated weekly after each barn's sale. The same data Cow-Q-Lator uses to value your herd.</p>
+      <div class="market-grid" id="marketGrid">
+        <p class="market-none">Loading latest market prices&hellip;</p>
+      </div>
+      <div class="market-chart" id="marketChart" style="display:none;">
+        <h3>Feeder prices, last 12 weeks</h3>
+        <p class="market-chart-sub">Head-weighted $/cwt, Medium &amp; Large 1, 400&ndash;600 lb</p>
+        <div class="market-toggle">
+          <button type="button" data-sex="steers" class="active">Steers</button>
+          <button type="button" data-sex="heifers">Heifers</button>
+        </div>
+        <div id="marketChartBody"></div>
+      </div>
+      <p class="market-note" id="marketNote"></p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var grid = document.getElementById('marketGrid');
+      var chartBox = document.getElementById('marketChart');
+      var chartBody = document.getElementById('marketChartBody');
+      var note = document.getElementById('marketNote');
+      var COLORS = ['#5C3D1E', '#3A5C3A', '#8B5E3C', '#567D56'];
+      var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      function fmtDate(iso) {
+        var p = iso.split('-');
+        return MONTHS[parseInt(p[1], 10) - 1] + ' ' + parseInt(p[2], 10) + ', ' + p[0];
+      }
+      function money(v) { return '$' + v.toFixed(2); }
+      function changeHtml(prior, latest) {
+        if (latest == null || prior == null) return '<div class="market-change flat">&mdash; no prior sale to compare</div>';
+        var d = latest - prior;
+        if (Math.abs(d) < 0.005) return '<div class="market-change flat">&mdash; unchanged vs prior sale</div>';
+        var cls = d > 0 ? 'up' : 'down';
+        var arrow = d > 0 ? '\u25B2' : '\u25BC';
+        return '<div class="market-change ' + cls + '">' + arrow + ' ' + money(Math.abs(d)) + ' vs prior sale</div>';
+      }
+      function priceBlock(label, val, head, priorVal) {
+        var h = '<div class="market-price"><div class="market-price-label">' + label + '</div>';
+        if (val == null) {
+          h += '<p class="market-none">No qualifying cattle this sale</p></div>';
+          return h;
+        }
+        h += '<div class="market-price-value">' + money(val) + ' <span>/cwt</span></div>'
+          + '<div class="market-price-sub">' + head + ' head &middot; 400&ndash;600 lb</div>'
+          + changeHtml(priorVal, val)
+          + '</div>';
+        return h;
+      }
+      function drawChart(data, sex) {
+        var W = 900, H = 320, PL = 48, PR = 16, PT = 14, PB = 30;
+        var dates = [];
+        data.barns.forEach(function (b) {
+          b.history.forEach(function (r) { if (dates.indexOf(r.date) === -1) dates.push(r.date); });
+        });
+        dates.sort();
+        var vals = [];
+        data.barns.forEach(function (b) {
+          b.history.forEach(function (r) { if (r[sex] != null) vals.push(r[sex]); });
+        });
+        if (!vals.length) { chartBody.innerHTML = '<p class="market-none">No ' + sex + ' prices in the last 12 weeks.</p>'; return; }
+        var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+        var pad = (max - min) * 0.1 || 5;
+        min -= pad; max += pad;
+        var x = function (i) { return PL + (dates.length <= 1 ? 0 : (i * (W - PL - PR) / (dates.length - 1))); };
+        var y = function (v) { return PT + (1 - (v - min) / (max - min)) * (H - PT - PB); };
+        var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Feeder ' + sex + ' prices by sale barn, last 12 weeks">';
+        var steps = 4, g;
+        for (g = 0; g <= steps; g++) {
+          var gv = min + (max - min) * g / steps;
+          var gy = y(gv);
+          s += '<line x1="' + PL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + gy.toFixed(1) + '" stroke="#F0E4C8" stroke-width="1"/>';
+          s += '<text x="' + (PL - 8) + '" y="' + (gy + 4).toFixed(1) + '" font-size="11" fill="#8B6B4A" text-anchor="end">$' + Math.round(gv) + '</text>';
+        }
+        dates.forEach(function (d, i) {
+          if (i % 2 === 0 || dates.length <= 6) {
+            s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" font-size="11" fill="#8B6B4A" text-anchor="middle">' + d.slice(5).replace('-', '/') + '</text>';
+          }
+        });
+        data.barns.forEach(function (b, bi) {
+          var pts = [];
+          b.history.forEach(function (r) {
+            var di = dates.indexOf(r.date);
+            if (r[sex] != null) pts.push([x(di), y(r[sex])]);
+          });
+          if (pts.length < 2) return;
+          var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L');
+          var c = COLORS[bi % COLORS.length];
+          s += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+          pts.forEach(function (p) { s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="' + c + '"/>'; });
+        });
+        s += '</svg>';
+        var legend = '<div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:0.75rem;">';
+        data.barns.forEach(function (b, bi) {
+          legend += '<span style="font-size:0.85rem;color:var(--text-mid);"><span style="display:inline-block;width:12px;height:3px;background:' + COLORS[bi % COLORS.length] + ';vertical-align:middle;margin-right:6px;"></span>' + b.name + '</span>';
+        });
+        legend += '</div>';
+        chartBody.innerHTML = s + legend;
+      }
+      fetch('market-data.json')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          var html = '';
+          data.barns.forEach(function (b) {
+            var l = b.latest, p = b.prior;
+            html += '<div class="market-card"><h3>' + b.name + '</h3>'
+              + '<p class="market-meta">' + b.city + ' &middot; Sale ' + fmtDate(l.date) + '</p>'
+              + priceBlock('Steers', l.steers, l.steer_head, p.steers)
+              + priceBlock('Heifers', l.heifers, l.heifer_head, p.heifers)
+              + '</div>';
+          });
+          grid.innerHTML = html;
+          chartBox.style.display = '';
+          drawChart(data, 'steers');
+          var btns = chartBox.querySelectorAll('.market-toggle button');
+          btns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              btns.forEach(function (b2) { b2.classList.remove('active'); });
+              btn.classList.add('active');
+              drawChart(data, btn.dataset.sex);
+            });
+          });
+          note.innerHTML = 'Prices: ' + data.metric + '. Source: ' + data.source
+            + '. Data through ' + fmtDate(data.data_through)
+            + ', updated weekly after each barn\u2019s sale. '
+            + '<a href="' + data.report_url + '">See the full 2-year comparison \u2192</a>';
+        })
+        .catch(function () {
+          grid.innerHTML = '<p class="market-none">Market prices are updating &mdash; check back after Saturday\u2019s refresh.</p>';
+        });
+    })();
+  </script>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="section-inner">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Up and running in minutes.</h2>
+      <p class="section-subtitle">No training, no setup call, no IT department required. If you can text, you can use Cow-Q-Lator.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Create your farm</h3>
+          <p>Sign up and name your operation. Takes about 60 seconds — no credit card needed to start.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Add your herd</h3>
+          <p>Enter your animals one by one, or import a list. Add tags, weights, and history as you go.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Invite your team</h3>
+          <p>Add ranch hands or a CPA with role-based access. Everyone sees only what they need to.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Run your ranch</h3>
+          <p>Log vet visits, plan sales, track equipment, and pull reports — from your phone or desktop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <h2>Ready to get organized?</h2>
+    <p>Start your free 14-day trial today. No credit card required — just you and your herd.</p>
+    <a href="https://cowqlator.lovable.app/signup" class="btn-primary btn-large">
+      Create your free farm account
+    </a>
+    <p class="cta-note">Then $15/mo Starter or $20/mo Pro. Cancel anytime.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+          <img src="logo.png" alt="Cow-Q-Lator" class="nav-logo-icon" />
+          <span class="nav-logo-text">Cow-Q-Lator</span>
+        </a>
+        <p>Ranch management software built for working operations of every size.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Product</h4>
+        <a href="https://cowqlator.lovable.app/signup">Start Free Trial</a>
+        <a href="https://cowqlator.lovable.app">Sign In</a>
+        <a href="#features">Features</a>
+        <a href="/ai-assistant">AI Assistant</a>
+        <a href="/help">Help</a>
+      </div>
+      <div class="footer-links">
+        <h4>Plans</h4>
+        <a href="https://cowqlator.lovable.app/signup">Starter — $15/mo</a>
+        <a href="https://cowqlator.lovable.app/signup">Pro — $20/mo</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cow-Q-Lator. All rights reserved.</span>
+      <span>cowqlator.com</span>
+    </div>
+  </footer>
+
+</body>
+</html>
