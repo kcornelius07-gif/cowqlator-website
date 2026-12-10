@@ -131,7 +131,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -382,13 +382,33 @@
       margin-top: 3.5rem;
     }
     .feature-card {
-      background: #fff;
-      border: 1px solid var(--cream-dark);
-      border-radius: 12px;
-      padding: 2rem;
+      background-color: #FFFDF4;
+      background-image:
+        linear-gradient(90deg, transparent 0, transparent 44px, rgba(214, 90, 90, 0.35) 44px, rgba(214, 90, 90, 0.35) 46px, transparent 46px),
+        repeating-linear-gradient(transparent 0, transparent 27px, rgba(90, 130, 180, 0.28) 27px, rgba(90, 130, 180, 0.28) 28px);
+      border: 1px solid #E8DFC8;
+      border-radius: 4px;
+      padding: 2rem 2rem 2rem 3.4rem;
+      box-shadow: 0 3px 10px rgba(92,61,30,0.12);
       transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
     }
-    .feature-card:hover { box-shadow: 0 8px 32px rgba(92,61,30,0.1); transform: translateY(-3px); }
+    .feature-card:nth-child(odd) { transform: rotate(-0.6deg); }
+    .feature-card:nth-child(even) { transform: rotate(0.5deg); }
+    .feature-card:hover { box-shadow: 0 8px 32px rgba(92,61,30,0.14); transform: rotate(0deg) translateY(-3px); }
+    /* Faint coffee ring on the first card, like a mug sat on the notes */
+    .feature-card:first-child::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 5px solid rgba(139, 94, 60, 0.10);
+      box-shadow: 0 0 0 2px rgba(139, 94, 60, 0.05);
+      pointer-events: none;
+    }
     .feature-rule {
       display: block;
       width: 36px;
@@ -416,15 +436,15 @@
     }
     .feature-link:hover { text-decoration: underline; }
     .feature-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
       font-weight: 700;
-      color: var(--brown-dark);
+      color: var(--text-dark);
       margin-bottom: 0.6rem;
     }
     .feature-card p {
       font-size: 0.93rem;
-      color: var(--text-light);
+      color: var(--text-mid);
       line-height: 1.65;
     }
     .feature-card ul {
@@ -435,7 +455,8 @@
       gap: 0.4rem;
     }
     .feature-card ul li {
-      font-size: 0.88rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.18rem;
       color: var(--text-mid);
       display: flex;
       align-items: center;
