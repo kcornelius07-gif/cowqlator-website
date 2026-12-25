@@ -33,19 +33,8 @@
     "offers": [
       {
         "@type": "Offer",
-        "name": "Starter Plan",
-        "price": "15.00",
-        "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "15.00",
-          "priceCurrency": "USD",
-          "unitCode": "MON"
-        }
-      },
-      {
-        "@type": "Offer",
-        "name": "Pro Plan",
+        "name": "Cow-Q-Lator",
+        "description": "One plan with every feature included. 14-day free trial, card required up front, not charged until the trial ends.",
         "price": "20.00",
         "priceCurrency": "USD",
         "priceSpecification": {
@@ -53,6 +42,19 @@
           "price": "20.00",
           "priceCurrency": "USD",
           "unitCode": "MON"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Cow-Q-Lator (annual)",
+        "description": "One plan with every feature included, billed annually. 14-day free trial, card required up front, not charged until the trial ends.",
+        "price": "220.00",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "220.00",
+          "priceCurrency": "USD",
+          "unitCode": "ANN"
         }
       }
     ],
@@ -64,12 +66,12 @@
       "Shared cost allocation across animals",
       "Pasture and location management with fertilizer calculator",
       "Farm timeline with calving and sale reminders",
-      "Equipment tracking and depreciation (Pro)",
-      "Ranch accounting and cost allocation (Pro)",
-      "USDA market price integration (Pro)",
-      "Live herd value calculator (Pro)",
+      "Equipment tracking and depreciation",
+      "Ranch accounting and cost allocation",
+      "USDA market price integration",
+      "Live herd value calculator",
       "Multi-user access with role-based permissions",
-      "14-day free trial",
+      "14-day free trial (card required, not charged until trial ends)",
       "AI assistant (MCP) connection for Claude, ChatGPT, and Gemini"
     ],
     "screenshot": "https://cowqlator.com/logo.png",
@@ -99,7 +101,7 @@
         "name": "How much does Cow-Q-Lator cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cow-Q-Lator offers two plans: Starter at $15 per month and Pro at $20 per month. Both plans include a 14-day free trial with no credit card required."
+          "text": "Cow-Q-Lator is one plan with every feature included: $20 per month, or $220 per year ($18.33/month, save $20/year vs monthly billing). It starts with a 14-day free trial; a card is required up front and you are not charged until the trial ends. Cancel anytime."
         }
       },
       {
@@ -107,7 +109,7 @@
         "name": "What features does Cow-Q-Lator include?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cow-Q-Lator includes animal tracking, vet records, weight history, calving records, bull exposure group tracking, sale planning, shared cost groups, pasture location management with fertilizer cost calculator, farm timeline, reminders, and multi-user access. Pro adds accounting, equipment tracking, live herd value calculator, USDA market price data, and market comparison tools."
+          "text": "Cow-Q-Lator includes animal tracking, vet records, weight history, calving records, bull exposure group tracking, sale planning, shared cost groups, pasture location management with fertilizer cost calculator, farm timeline, reminders, and multi-user access, accounting, equipment tracking, live herd value calculator, USDA market price data, and market comparison tools — every feature is included in the one plan."
         }
       },
       {
@@ -374,7 +376,12 @@
     }
 
     /* ── FEATURES ── */
-    .features { background: var(--cream); }
+    .features {
+      background:
+        radial-gradient(ellipse 60% 40% at 12% 8%, rgba(139,94,60,0.10), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 88% 92%, rgba(139,94,60,0.09), transparent 70%),
+        var(--cream);
+    }
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -382,33 +389,70 @@
       margin-top: 3.5rem;
     }
     .feature-card {
-      background-color: #FFFDF4;
+      /* Worn notebook paper: aged tint, ruled lines, creases, smudges, dirt */
+      background-color: #FBF3DC;
       background-image:
-        linear-gradient(90deg, transparent 0, transparent 44px, rgba(214, 90, 90, 0.35) 44px, rgba(214, 90, 90, 0.35) 46px, transparent 46px),
-        repeating-linear-gradient(transparent 0, transparent 27px, rgba(90, 130, 180, 0.28) 27px, rgba(90, 130, 180, 0.28) 28px);
-      border: 1px solid #E8DFC8;
-      border-radius: 4px;
+        /* dirt speckles */
+        radial-gradient(circle 1.5px at 18% 22%, rgba(101,67,33,0.20) 98%, transparent),
+        radial-gradient(circle 1px at 72% 12%, rgba(101,67,33,0.18) 98%, transparent),
+        radial-gradient(circle 2px at 86% 64%, rgba(101,67,33,0.14) 98%, transparent),
+        radial-gradient(circle 1px at 34% 84%, rgba(101,67,33,0.20) 98%, transparent),
+        radial-gradient(circle 1.5px at 58% 46%, rgba(101,67,33,0.12) 98%, transparent),
+        /* smudges / faint stains */
+        radial-gradient(ellipse 46% 26% at 82% 88%, rgba(139,94,60,0.13), transparent 70%),
+        radial-gradient(ellipse 38% 22% at 8% 58%, rgba(120,90,40,0.10), transparent 70%),
+        radial-gradient(ellipse 30% 18% at 62% 6%, rgba(160,120,60,0.10), transparent 70%),
+        /* crinkle creases: light ridge + shadow valley pairs */
+        linear-gradient(112deg, transparent 0 30%, rgba(255,255,255,0.65) 34%, rgba(110,80,40,0.14) 37.5%, transparent 43%),
+        linear-gradient(64deg, transparent 0 58%, rgba(255,255,255,0.55) 62%, rgba(110,80,40,0.12) 65.5%, transparent 71%),
+        linear-gradient(158deg, transparent 0 76%, rgba(255,255,255,0.45) 79%, rgba(110,80,40,0.10) 82%, transparent 87%),
+        linear-gradient(24deg, transparent 0 12%, rgba(255,255,255,0.40) 15%, rgba(110,80,40,0.09) 18%, transparent 23%),
+        /* aged, uneven tint */
+        linear-gradient(160deg, rgba(255,252,240,0.55), rgba(232,214,170,0.35) 55%, rgba(214,190,140,0.45)),
+        /* red margin + blue rules */
+        linear-gradient(90deg, transparent 0, transparent 44px, rgba(200,80,80,0.38) 44px, rgba(200,80,80,0.38) 46px, transparent 46px),
+        repeating-linear-gradient(transparent 0, transparent 27px, rgba(90,130,180,0.30) 27px, rgba(90,130,180,0.30) 28px);
+      border: 1px solid #DCC9A3;
+      border-radius: 3px 7px 4px 9px / 8px 3px 9px 4px;
       padding: 2rem 2rem 2rem 3.4rem;
-      box-shadow: 0 3px 10px rgba(92,61,30,0.12);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.35),
+        inset 0 -14px 22px rgba(139,94,60,0.14),
+        inset 10px 0 18px rgba(139,94,60,0.08),
+        inset -8px 6px 16px rgba(139,94,60,0.10),
+        0 3px 10px rgba(92,61,30,0.16),
+        0 14px 28px rgba(92,61,30,0.10);
       transition: box-shadow 0.2s, transform 0.2s, filter 0.2s;
       position: relative;
     }
-    .feature-card:nth-child(odd) { transform: rotate(-0.6deg); }
-    .feature-card:nth-child(even) { transform: rotate(0.5deg); }
+    .feature-card:nth-child(odd) { transform: rotate(-0.7deg); }
+    .feature-card:nth-child(even) { transform: rotate(0.55deg); }
+    .feature-card:nth-child(3n) { transform: rotate(-0.35deg) translateY(3px); }
+    .feature-card:nth-child(4n) { transform: rotate(0.85deg); }
+    /* flip the crease/speckle pattern on alternate cards */
+    .feature-card:nth-child(even) { background-position: 100% 0, 0 100%, 50% 50%, 0 0, 100% 100%, 0 0, 100% 0, 0 100%, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
     .feature-card:hover { box-shadow: 0 8px 32px rgba(92,61,30,0.14); transform: rotate(0deg) translateY(-3px); }
-    /* Faint coffee ring on the first card, like a mug sat on the notes */
-    .feature-card:first-child::after {
+    /* Coffee ring, thumbprint smudge and grimy corner on every card */
+    .feature-card::after {
       content: '';
       position: absolute;
-      top: 14px;
-      right: 16px;
-      width: 64px;
-      height: 64px;
+      top: 12px;
+      right: 14px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      border: 5px solid rgba(139, 94, 60, 0.10);
-      box-shadow: 0 0 0 2px rgba(139, 94, 60, 0.05);
+      border: 5px solid rgba(122,78,38,0.13);
+      box-shadow:
+        0 0 0 2px rgba(122,78,38,0.06),
+        inset 0 0 12px rgba(122,78,38,0.08),
+        -70px 150px 34px -6px rgba(101,67,33,0.10),
+        30px 210px 40px -10px rgba(101,67,33,0.08);
+      background: radial-gradient(circle at 68% 72%, rgba(122,78,38,0.10), transparent 55%);
       pointer-events: none;
     }
+    .feature-card:nth-child(2n)::after { top: auto; bottom: 16px; right: 20px; width: 52px; height: 52px; border-color: rgba(122,78,38,0.10); }
+    .feature-card:nth-child(3n)::after { top: 22px; right: auto; left: 58px; width: 44px; height: 44px; border-width: 4px; }
+    .feature-card:nth-child(4n)::after { border-color: rgba(90,60,30,0.16); }
     /* Push pin at the top of every card, like it's pinned to a board */
     .feature-card::before {
       content: '';
@@ -443,11 +487,12 @@
     .feature-card:nth-child(3),
     .feature-card:nth-child(7) {
       background-image:
-        linear-gradient(115deg, transparent 0 42%, rgba(255,255,255,0.55) 47%, rgba(120,90,40,0.10) 52%, transparent 58%),
-        linear-gradient(65deg, transparent 0 68%, rgba(255,255,255,0.45) 73%, rgba(120,90,40,0.08) 78%, transparent 84%),
+        linear-gradient(115deg, transparent 0 42%, rgba(255,255,255,0.75) 47%, rgba(110,80,40,0.18) 52%, transparent 58%),
+        linear-gradient(65deg, transparent 0 68%, rgba(255,255,255,0.65) 73%, rgba(110,80,40,0.15) 78%, transparent 84%),
         linear-gradient(90deg, transparent 0, transparent 44px, rgba(214, 90, 90, 0.35) 44px, rgba(214, 90, 90, 0.35) 46px, transparent 46px),
         repeating-linear-gradient(transparent 0, transparent 27px, rgba(90, 130, 180, 0.28) 27px, rgba(90, 130, 180, 0.28) 28px);
     }
+    .feature-card > * { position: relative; z-index: 1; }
     .feature-rule {
       display: block;
       width: 36px;
@@ -979,14 +1024,14 @@
           Talk to your herd
         </a>
       </div>
-      <p class="hero-note">No credit card required. Cancel anytime.</p>
+      <p class="hero-note">Card required to start the trial — not charged until it ends. Cancel anytime.</p>
       </div>
     </div>
   </section>
 
   <!-- PROOF BAR -->
   <div class="proof-bar">
-    <p>Starter plan from <strong>$15/month</strong> &nbsp;·&nbsp; Pro plan from <strong>$20/month</strong> &nbsp;·&nbsp; 14-day free trial on every account</p>
+    <p>One plan, every feature included: <strong>$20/month</strong> or <strong>$220/year</strong> &nbsp;·&nbsp; 14-day free trial — card required, not charged until it ends</p>
   </div>
 
   <!-- FEATURES -->
@@ -1060,7 +1105,7 @@
 
         <div class="feature-card">
           <span class="feature-rule"></span>
-          <h3>Equipment & Accounting <span class="pro-pill">Pro</span></h3>
+          <h3>Equipment & Accounting</h3>
           <p>Track equipment maintenance, depreciation, and full ranch accounting — all connected to your operation.</p>
           <ul>
             <li>Equipment profiles & service logs</li>
@@ -1072,7 +1117,7 @@
 
         <div class="feature-card">
           <span class="feature-rule"></span>
-          <h3>Herd Value & Market Pricing <span class="pro-pill">Pro</span></h3>
+          <h3>Herd Value & Market Pricing</h3>
           <p>Know exactly what your herd is worth and how it stacks up against current market prices — straight from USDA data.</p>
           <ul>
             <li>Live herd value calculator</li>
@@ -1102,7 +1147,7 @@
   <!-- HERD VALUE SPOTLIGHT -->
   <section class="herd-value-spotlight">
     <div class="section-inner">
-      <span class="section-label">Pro Feature Spotlight</span>
+      <span class="section-label">Feature Spotlight</span>
       <h2 class="section-title">Know What Your Herd Is Worth — Right Now</h2>
       <p class="section-subtitle">Connect to live USDA market data from your local sale barns and get a real-time estimated value of your entire herd, priced by category.</p>
 
@@ -1118,12 +1163,12 @@
             <li>Applies current market averages to your animals' actual recorded weights automatically</li>
             <li>Calculates estimated herd value in real time, broken down by owner and category</li>
             <li>Compare your herd's value against local market benchmarks with the Market Comparison tool</li>
-            <li>Included with the Pro plan — no extra charge</li>
+            <li>Included in the one plan — no extra charge</li>
           </ul>
         </div>
 
         <div class="hv-card">
-          <span class="hv-pro-badge">Pro</span>
+          <span class="hv-pro-badge">Included</span>
           <div class="hv-stat">
             <div class="hv-stat-item">
               <span class="hv-stat-icon"></span>
@@ -1499,7 +1544,7 @@
         <div class="step">
           <div class="step-number">1</div>
           <h3>Create your farm</h3>
-          <p>Sign up and name your operation. Takes about 60 seconds — no credit card needed to start.</p>
+          <p>Sign up and name your operation, then start your 14-day trial with a card on file — not charged until the trial ends.</p>
         </div>
         <div class="step">
           <div class="step-number">2</div>
@@ -1523,11 +1568,11 @@
   <!-- CTA BAND -->
   <section class="cta-band">
     <h2>Ready to get organized?</h2>
-    <p>Start your free 14-day trial today. No credit card required — just you and your herd.</p>
+    <p>Start your free 14-day trial today. Card required up front, not charged until the trial ends — just you and your herd.</p>
     <a href="https://cowqlator.lovable.app/signup" class="btn-primary btn-large">
       Create your free farm account
     </a>
-    <p class="cta-note">Then $15/mo Starter or $20/mo Pro. Cancel anytime.</p>
+    <p class="cta-note">Then $20/mo, or $220/yr ($18.33/mo — save $20/yr). One plan, every feature. Cancel anytime.</p>
   </section>
 
   <!-- FOOTER -->
@@ -1550,8 +1595,8 @@
       </div>
       <div class="footer-links">
         <h4>Plans</h4>
-        <a href="https://cowqlator.lovable.app/signup">Starter — $15/mo</a>
-        <a href="https://cowqlator.lovable.app/signup">Pro — $20/mo</a>
+        <a href="https://cowqlator.lovable.app/signup">One plan — $20/mo</a>
+        <a href="https://cowqlator.lovable.app/signup">Annual — $220/yr</a>
       </div>
     </div>
     <div class="footer-bottom">
