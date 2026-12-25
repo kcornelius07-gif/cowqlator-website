@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
   <title>Talk to Your Herd — Cow-Q-Lator AI Assistant</title>
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/favicon.png" />
@@ -31,6 +32,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+      color-scheme: only light;
       --brown-dark:   #5C3D1E;
       --brown-mid:    #8B5E3C;
       --brown-light:  #C4956A;
@@ -667,10 +669,24 @@
     .quote-box { background:#fff; border:1px solid var(--cream-dark); border-left:4px solid var(--green-mid); border-radius:12px; padding:1.5rem; font-style:italic; color:var(--text-mid); line-height:1.7; }
     .copy-box { background:#fff; border:1px solid var(--cream-dark); border-radius:12px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; margin-bottom:1rem; text-align:left; }
     .copy-box code, .copy-box pre { flex:1; overflow-x:auto; font-size:0.85rem; color:var(--text-dark); margin:0; text-align:left; }
-    .copy-btn { flex-shrink:0; background:var(--brown-dark); color:var(--cream); border:none; border-radius:8px; padding:0.5rem 1rem; font-size:0.85rem; font-weight:600; cursor:pointer; font-family:Inter,sans-serif; }
+    .copy-btn { flex-shrink:0; background:var(--brown-dark); color:var(--cream); border:none; border-radius:8px; padding:0.75rem 1.25rem; min-height:48px; min-width:96px; font-size:0.95rem; font-weight:600; cursor:pointer; font-family:Inter,sans-serif; }
     .copy-btn:hover { background:var(--brown-mid); }
     .connect-block { max-width:760px; margin:0 auto; text-align:left; }
     .connect-block p { color:var(--text-mid); line-height:1.8; margin-bottom:1rem; }
+    .connect-card { background:#fff; border:1px solid var(--cream-dark); border-radius:12px; padding:1.5rem; margin-bottom:1rem; text-align:left; }
+    .connect-card h3 { margin-bottom:1rem; }
+    .connect-card p:last-child { margin-bottom:0; }
+    .connect-steps { list-style:none; counter-reset:connect-step; margin:0 0 1rem; padding:0; }
+    .connect-steps li { counter-increment:connect-step; position:relative; padding:0.35rem 0 0.35rem 3rem; min-height:48px; color:var(--text-mid); line-height:1.7; }
+    .connect-steps li::before { content:counter(connect-step); position:absolute; left:0; top:0.2rem; width:2rem; height:2rem; border-radius:50%; background:var(--green-dark); color:var(--cream); font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .connect-note { background:var(--cream); border:1px solid var(--cream-dark); border-radius:8px; padding:0.85rem 1rem; }
+    .connect-card a, .connect-block > p a { display:inline-block; padding:0.35rem 0; }
+    @media (max-width:640px) {
+      .copy-box { flex-wrap:wrap; }
+      .copy-box code, .copy-box pre { flex-basis:100%; }
+      .copy-btn { width:100%; }
+      .connect-card { padding:1.25rem; }
+    }
     .faq-item { max-width:760px; margin:0 auto 1.75rem; text-align:left; }
     .faq-item h3 { margin-bottom:0.4rem; }
     .faq-item p { color:var(--text-mid); line-height:1.7; }
@@ -805,7 +821,7 @@
         <div class="step">
           <div class="step-number">2</div>
           <h3>Add Cow-Q-Lator to your assistant</h3>
-          <p>Paste the address below into your assistant&rsquo;s custom connector or MCP server settings.</p>
+          <p>Copy the Cow-Q-Lator link below and paste it where your assistant asks for it. The Claude steps are right below &mdash; about 2 minutes, start to finish.</p>
         </div>
         <div class="step">
           <div class="step-number">3</div>
@@ -815,11 +831,34 @@
       </div>
 
       <div class="connect-block" style="margin-top:3rem;">
-        <h3 style="margin-bottom:1rem;">Your connection address</h3>
+        <h3 style="margin-bottom:1rem;">Cow-Q-Lator connect link</h3>
+        <p>Tap the button to copy this link &mdash; you don&rsquo;t need to type it out. You&rsquo;ll paste it into Claude in step 3 below.</p>
         <div class="copy-box">
           <code id="mcp-endpoint">https://tbriukdlfsbxebpxrbjc.supabase.co/functions/v1/mcp</code>
-          <button class="copy-btn" onclick="copyText('mcp-endpoint', this)">Copy</button>
+          <button type="button" class="copy-btn" aria-live="polite" onclick="copyText('mcp-endpoint', this)">Copy link</button>
         </div>
+
+        <div class="connect-card">
+          <h3>Connect Claude &mdash; about 2 minutes</h3>
+          <ol class="connect-steps">
+            <li>Open <strong>Customize</strong>, then <strong>Connectors</strong>.</li>
+            <li>Tap <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
+            <li>Paste the Cow-Q-Lator link you copied above.</li>
+            <li>Sign in to Cow-Q-Lator.</li>
+            <li>Tap <strong>Allow</strong>. That&rsquo;s it &mdash; now just ask Claude about your herd.</li>
+          </ol>
+          <p class="connect-note"><strong>Works on free Claude.</strong> The free plan lets you add 1 custom connector, and Cow-Q-Lator can be that one. No paid Claude plan needed.</p>
+          <p><a href="https://support.anthropic.com/en/articles/11178166" style="color:var(--green-dark);font-weight:600;">Claude custom connectors help</a></p>
+        </div>
+
+        <div class="connect-card">
+          <h3>Using ChatGPT?</h3>
+          <p>Straight talk: ChatGPT can connect, but it&rsquo;s rougher going right now. The setup has to be done on the ChatGPT website &mdash; you can&rsquo;t add it from the phone app &mdash; and on ChatGPT Pro, actions that change your records are limited. Full record-changing access needs a ChatGPT Business or Enterprise plan.</p>
+          <p><strong>For now, we recommend Claude</strong> &mdash; it takes about 2 minutes, works on the free plan, and can read and update your records. If you&rsquo;d still like to use ChatGPT, add the link above under Settings &rarr; Connectors on the ChatGPT website. (<a href="https://help.openai.com/en/articles/11487777-connectors" style="color:var(--green-dark);font-weight:600;">ChatGPT connectors help</a>)</p>
+        </div>
+
+        <h3 style="margin:2rem 0 1rem;">Using a different assistant?</h3>
+        <p>Some assistants ask for the link in this ready-made form instead &mdash; copy it the same way and paste it where they ask.</p>
         <div class="copy-box">
           <pre><code id="mcp-json">{
   "mcpServers": {
@@ -828,11 +867,9 @@
     }
   }
 }</code></pre>
-          <button class="copy-btn" onclick="copyText('mcp-json', this)">Copy</button>
+          <button type="button" class="copy-btn" aria-live="polite" onclick="copyText('mcp-json', this)">Copy</button>
         </div>
-        <p><strong>ChatGPT:</strong> add it under Settings → Connectors. (<a href="https://help.openai.com/en/articles/11487777-connectors" style="color:var(--green-dark);font-weight:600;">ChatGPT connectors help</a>)</p>
-        <p><strong>Claude:</strong> add it as a custom connector. (<a href="https://support.anthropic.com/en/articles/11178166" style="color:var(--green-dark);font-weight:600;">Claude custom connectors help</a>)</p>
-        <p><strong>Gemini:</strong> add the MCP server in Gemini&rsquo;s settings.</p>
+        <p><strong>Gemini:</strong> add the Cow-Q-Lator link in Gemini&rsquo;s settings.</p>
       </div>
     </div>
   </section>
@@ -912,7 +949,7 @@
       var text = el.innerText;
       function done() {
         var old = btn.textContent;
-        btn.textContent = 'Copied!';
+        btn.textContent = 'Copied';
         setTimeout(function() { btn.textContent = old; }, 2000);
       }
       function fallback() {
