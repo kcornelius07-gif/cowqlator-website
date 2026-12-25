@@ -123,6 +123,14 @@
       },
       {
         "@type": "Question",
+        "name": "What if I cancel — do I get my records out?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Reports export to CSV, so your herd, sale, and financial records can come out with you. Cancel anytime; there is no contract."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Can multiple people use one Cow-Q-Lator farm account?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -937,6 +945,64 @@
       .steps { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: 1fr; }
     }
+
+    /* ── POLISH: responsive / high-quality feel ── */
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; line-height: 1.6; }
+    img { max-width: 100%; height: auto; }
+    :focus-visible { outline: 3px solid var(--green-mid); outline-offset: 2px; border-radius: 4px; }
+    .nav-link, .nav-cta, .btn-primary, .btn-secondary, .market-toggle button, .carousel-btn { min-height: 44px; }
+    .nav-link { display: inline-flex; align-items: center; }
+    .proof-bar p + p { margin-top: 0.35rem; }
+    .proof-price { font-size: 0.85rem; }
+    .scribble { font-family: 'Caveat', cursive; font-size: 1.35rem; font-weight: 600; color: var(--green-dark); transform: rotate(-2deg); display: inline-block; }
+    .card-scribble { display: block; margin: -0.35rem 0 0.6rem; font-size: 1.15rem; }
+    .showcase { background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%); }
+    .showcase-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 6vw, 4.5rem); align-items: center; }
+    .chat-demo { margin-top: 1.75rem; display: flex; flex-direction: column; gap: 0.65rem; max-width: 540px; }
+    .chat-q { align-self: flex-end; background: var(--green-dark); color: var(--cream); padding: 0.7rem 1.05rem; border-radius: 18px 18px 4px 18px; font-weight: 600; box-shadow: 0 4px 14px rgba(58,92,58,0.25); }
+    .chat-a { align-self: flex-start; background: #fff; color: var(--text-dark); padding: 0.8rem 1.05rem; border-radius: 18px 18px 18px 4px; border: 1px solid var(--sand); box-shadow: 0 4px 14px rgba(92,61,30,0.10); }
+    .scribble-dark { margin-top: 1rem; }
+    .showcase-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .btn-dark { background: var(--brown-dark); color: var(--cream); }
+    .btn-outline { color: var(--brown-dark); border-color: var(--brown-mid); }
+    .btn-outline:hover { background: rgba(139,94,60,0.08); border-color: var(--brown-dark); }
+    .phone-wrap { text-align: center; }
+    .phone { width: min(300px, 82vw); margin: 0 auto; background: #1c1410; border-radius: 42px; padding: 12px; box-shadow: 0 24px 50px rgba(44,26,14,0.35), inset 0 0 0 2px #3a2a1e; transform: rotate(1.5deg); transition: transform 0.3s ease; }
+    .phone:hover { transform: rotate(0deg) translateY(-4px); }
+    .phone-notch { width: 90px; height: 20px; background: #1c1410; border-radius: 0 0 12px 12px; margin: 0 auto -8px; position: relative; z-index: 2; }
+    .phone-screen { background: var(--cream); border-radius: 32px; padding: 1.4rem 1.1rem 1.2rem; text-align: left; }
+    .phone-head { display: flex; flex-direction: column; font-family: 'Playfair Display', serif; font-weight: 800; color: var(--brown-dark); font-size: 1.15rem; }
+    .phone-head-sub { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-light); }
+    .phone-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.5rem; margin: 1rem 0; }
+    .phone-stats div { background: #fff; border: 1px solid var(--sand); border-radius: 12px; padding: 0.55rem 0; text-align: center; }
+    .phone-stats strong { display: block; font-size: 1.25rem; color: var(--brown-dark); }
+    .phone-stats span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); }
+    .phone-list-title { font-family: 'Caveat', cursive; font-size: 1.3rem; font-weight: 700; color: var(--green-dark); margin: 0.8rem 0 0.35rem; }
+    .phone-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .phone-list li { background: #fff; border: 1px solid var(--cream-dark); border-radius: 10px; padding: 0.5rem 0.65rem; font-size: 0.82rem; color: var(--text-dark); display: flex; align-items: center; gap: 0.5rem; }
+    .phone-list em { margin-left: auto; font-style: normal; color: var(--text-light); font-size: 0.75rem; }
+    .tag { font-weight: 700; font-size: 0.72rem; padding: 0.18rem 0.45rem; border-radius: 6px; color: #fff; flex-shrink: 0; }
+    .tag-blue { background: #2563eb; } .tag-yellow { background: #ca8a04; } .tag-white { background: #78716c; } .tag-orange { background: #ea580c; } .tag-none { background: #d6c7a8; color: var(--brown-dark); }
+    .phone-cta { margin-top: 1.1rem; background: var(--green-dark); color: var(--cream); text-align: center; font-weight: 700; padding: 0.8rem; border-radius: 12px; }
+    .phone-wrap .scribble { margin-top: 1rem; }
+    .faq { background: var(--cream); }
+    .faq-inner { max-width: 760px; }
+    .faq details { background: #fff; border: 1px solid var(--sand); border-radius: 12px; padding: 0.4rem 1.25rem; margin-top: 0.9rem; }
+    .faq summary { cursor: pointer; font-weight: 600; color: var(--brown-dark); padding: 0.75rem 0; min-height: 44px; display: flex; align-items: center; }
+    .faq details p { color: var(--text-mid); padding-bottom: 1rem; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .phone, .feature-card, .btn-primary { transition: none; }
+    }
+    @media (max-width: 860px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+      .chat-demo { max-width: 100%; }
+      section { padding: 3.5rem 1.25rem; }
+    }
   </style>
 </head>
 <body>
@@ -952,8 +1018,8 @@
         <a href="/ai-assistant" class="nav-link">AI Assistant</a>
         <a href="#market" class="nav-link">Market Prices</a>
         <a href='/help' class="nav-link">Help</a>
-        <a href="https://cowqlator.lovable.app" class="nav-link">Sign in</a>
-        <a href="https://cowqlator.lovable.app/signup" class="nav-cta">Start Free Trial →</a>
+        <a href="https://app.cowqlator.com" class="nav-link">Sign in</a>
+        <a href="https://app.cowqlator.com/signup" class="nav-cta">Start Free Trial →</a>
       </div>
     </div>
   </nav>
@@ -963,11 +1029,11 @@
     <div class="hero-inner">
       <img src="logo.png" alt="Cow-Q-Lator Logo" class="hero-logo" />
       <div class="hero-copy">
-      <div class="hero-badge">Built for ranchers, by ranchers</div>
+      <div class="hero-badge">Built by a CPA who runs cattle · Oneonta, Alabama</div>
       <h1>Your whole herd,<br /><span>every record, one place.</span></h1>
       <p>Cow-Q-Lator brings your herd records, vet history, sale planning, and ranch finances into one simple tool — accessible from anywhere on the farm.</p>
       <div class="hero-actions">
-        <a href="https://cowqlator.lovable.app/signup" class="btn-primary">
+        <a href="https://app.cowqlator.com/signup" class="btn-primary">
           Start your free 14-day trial
         </a>
         <a href="/ai-assistant" class="btn-secondary btn-ai">
@@ -981,11 +1047,62 @@
 
   <!-- PROOF BAR -->
   <div class="proof-bar">
-    <p>One plan, every feature included: <strong>$20/month</strong> or <strong>$220/year</strong> &nbsp;·&nbsp; 14-day free trial — card required, not charged until it ends</p>
+    <p><strong>Built by a CPA who runs cattle</strong> — a family operation of about 117 head in Oneonta, Alabama, and the same tool we use on our own herd every day.</p>
+    <p class="proof-price">One plan, every feature included: <strong>$20/month</strong> or <strong>$220/year</strong> &nbsp;·&nbsp; 14-day free trial — card required, not charged until it ends</p>
   </div>
 
+
+  <!-- AI DEMO + PHONE -->
+  <section class="showcase reveal">
+    <div class="section-inner showcase-grid">
+      <div class="showcase-copy">
+        <span class="section-label">Talk to your herd</span>
+        <h2 class="section-title">Ask it like you'd ask<br />somebody at the barn.</h2>
+        <p class="section-subtitle">Connect Claude, ChatGPT, or Gemini and your records answer back — no digging through screens.</p>
+        <div class="chat-demo" aria-label="Example questions and answers">
+          <p class="chat-q">&ldquo;Which calves are ready to sell?&rdquo;</p>
+          <p class="chat-a">20 calves will be 6&frac12; months or older by April 20 — 13 heifers and 7 steers. Six are ready right now if you want an earlier bunch.</p>
+          <p class="chat-q">&ldquo;Who owes what on shared costs?&rdquo;</p>
+          <p class="chat-a">Across all shared-cost groups: the Kramers owe $183, the Costanzas owe $156, and the Seinfelds are $408 in credit. Want the list of what's been entered?</p>
+        </div>
+        <p class="scribble scribble-dark">works in the pasture &rarr;</p>
+        <div class="showcase-actions">
+          <a href="https://app.cowqlator.com/signup" class="btn-primary btn-dark">Start free trial</a>
+          <a href="/ai-assistant" class="btn-secondary btn-outline">How the AI assistant works</a>
+        </div>
+      </div>
+      <div class="phone-wrap" aria-label="Example Cow-Q-Lator herd screen with sample data">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-head"><span>Cow-Q-Lator</span><span class="phone-head-sub">Kramer Family Farm</span></div>
+            <div class="phone-stats">
+              <div><strong>117</strong><span>head</span></div>
+              <div><strong>73</strong><span>cows</span></div>
+              <div><strong>26</strong><span>calves</span></div>
+            </div>
+            <p class="phone-list-title">Ready to sell</p>
+            <ul class="phone-list">
+              <li><span class="tag tag-blue">B-14</span> Steer · 7 mo <em>Seinfeld</em></li>
+              <li><span class="tag tag-yellow">Y-22</span> Heifer · 7 mo <em>Kramer</em></li>
+              <li><span class="tag tag-white">W-9</span> Steer · 6&frac12; mo <em>Costanza</em></li>
+              <li><span class="tag tag-orange">O-31</span> Heifer · 6&frac12; mo <em>Benes</em></li>
+            </ul>
+            <p class="phone-list-title">Needs a tag</p>
+            <ul class="phone-list">
+              <li><span class="tag tag-none">?</span> Calf of Y-81 · born Nov 20 <em>Kramer</em></li>
+              <li><span class="tag tag-none">?</span> Calf of B-4 · born Nov 29 <em>Seinfeld</em></li>
+            </ul>
+            <div class="phone-cta">Log a calf</div>
+          </div>
+        </div>
+        <p class="scribble">sample herd — your tags here</p>
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURES -->
-  <section class="features">
+  <section class="features reveal">
     <div class="section-inner">
       <span class="section-label">Features</span>
       <h2 class="section-title">Everything your ranch needs,<br />nothing it doesn't.</h2>
@@ -996,6 +1113,7 @@
         <div class="feature-card">
           <span class="feature-rule"></span>
           <h3>Animal Management</h3>
+          <span class="scribble card-scribble">tag first, match when you see it nurse</span>
           <p>Your entire herd at your fingertips. Track every animal from birth to sale with detailed profiles and history.</p>
           <ul>
             <li>Individual animal profiles & tags</li>
@@ -1080,6 +1198,7 @@
         <div class="feature-card">
           <span class="feature-rule"></span>
           <h3>AI Assistant</h3>
+          <span class="scribble card-scribble">just ask it</span>
           <p>Talk to your herd. Connect Claude, ChatGPT, or Gemini and add, edit, and view your cattle records right from inside your assistant.</p>
           <ul>
             <li>Works with Claude, ChatGPT &amp; Gemini</li>
@@ -1095,7 +1214,7 @@
   </section>
 
   <!-- HERD VALUE SPOTLIGHT -->
-  <section class="herd-value-spotlight">
+  <section class="herd-value-spotlight reveal">
     <div class="section-inner">
       <span class="section-label">Feature Spotlight</span>
       <h2 class="section-title">Know What Your Herd Is Worth — Right Now</h2>
@@ -1149,7 +1268,7 @@
   </section>
 
   <!-- CAROUSEL -->
-  <section class="gallery">
+  <section class="gallery reveal">
     <div class="section-inner">
       <span class="section-label">See It In Action</span>
       <h2 class="section-title">Built for how ranchers actually work.</h2>
@@ -1345,11 +1464,11 @@
   </script>
 
   <!-- MARKET PRICES -->
-  <section class="market" id="market">
+  <section class="market reveal" id="market">
     <div class="section-inner">
       <span class="section-label">Live Market Prices</span>
       <h2 class="section-title">What your calves are bringing this week.</h2>
-      <p class="section-subtitle">Latest USDA sale-barn prices for feeder cattle near the farm, updated weekly after each barn's sale. The same data Cow-Q-Lator uses to value your herd.</p>
+      <p class="section-subtitle">Latest USDA sale-barn prices for feeder cattle near the farm, refreshed every Saturday after the week's sales. The same data Cow-Q-Lator uses to value your herd.</p>
       <div class="market-grid" id="marketGrid">
         <p class="market-none">Loading latest market prices&hellip;</p>
       </div>
@@ -1515,11 +1634,25 @@
     </div>
   </section>
 
+
+  <!-- FAQ -->
+  <section class="faq reveal" id="faq">
+    <div class="section-inner faq-inner">
+      <span class="section-label">Questions</span>
+      <h2 class="section-title">The stuff folks ask first.</h2>
+      <details><summary>What if there's no signal in the pasture?</summary><p>Cow-Q-Lator installs to your phone's home screen like an app — no app store download — and is built for the way signal actually works on a farm: quick to open, quick to log, and it picks back up when you're back in range. If you can text, you can run it.</p></details>
+      <details><summary>My dad / spouse / ranch hand isn't tech-savvy. Will they use it?</summary><p>That's who it was built for. Big tap targets, plain words, and a notebook-simple layout — plus you can invite family with read-only access so they can see the herd and shared costs without changing anything. And with the AI assistant, they can just ask a question instead of learning screens.</p></details>
+      <details><summary>What if I cancel — do I get my records out?</summary><p>Yes. Reports export to CSV, so your herd, sale, and financial records can come out with you. Cancel anytime; there's no contract and no setup fee to lose.</p></details>
+      <details><summary>How much does it cost, exactly?</summary><p>One plan with every feature: $20/month or $220/year. It starts with a 14-day free trial — a card is required up front and you are not charged until the trial ends.</p></details>
+      <details><summary>Can multiple people use one farm account?</summary><p>Yes — invite ranch hands, co-owners, and your CPA with role-based access. Admins manage everything, Ranch Hands work animal records, and Viewers see read-only.</p></details>
+    </div>
+  </section>
+
   <!-- CTA BAND -->
   <section class="cta-band">
     <h2>Ready to get organized?</h2>
     <p>Start your free 14-day trial today. Card required up front, not charged until the trial ends — just you and your herd.</p>
-    <a href="https://cowqlator.lovable.app/signup" class="btn-primary btn-large">
+    <a href="https://app.cowqlator.com/signup" class="btn-primary btn-large">
       Create your free farm account
     </a>
     <p class="cta-note">Then $20/mo, or $220/yr ($18.33/mo — save $20/yr). One plan, every feature. Cancel anytime.</p>
@@ -1537,16 +1670,16 @@
       </div>
       <div class="footer-links">
         <h4>Product</h4>
-        <a href="https://cowqlator.lovable.app/signup">Start Free Trial</a>
-        <a href="https://cowqlator.lovable.app">Sign In</a>
+        <a href="https://app.cowqlator.com/signup">Start Free Trial</a>
+        <a href="https://app.cowqlator.com">Sign In</a>
         <a href="#features">Features</a>
         <a href="/ai-assistant">AI Assistant</a>
         <a href="/help">Help</a>
       </div>
       <div class="footer-links">
         <h4>Plans</h4>
-        <a href="https://cowqlator.lovable.app/signup">One plan — $20/mo</a>
-        <a href="https://cowqlator.lovable.app/signup">Annual — $220/yr</a>
+        <a href="https://app.cowqlator.com/signup">One plan — $20/mo</a>
+        <a href="https://app.cowqlator.com/signup">Annual — $220/yr</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1555,5 +1688,18 @@
     </div>
   </footer>
 
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach(function (e) { e.classList.add('in'); }); return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: 0.08 });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+  </script>
 </body>
 </html>
